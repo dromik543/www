@@ -1,0 +1,1734 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>The Apothecary's Archive</title>
+
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;500;600;700&family=DM+Sans:wght@400;500;600;700&display=swap');
+
+:root {
+    --green: #263b32;
+    --green-light: #405b4c;
+    --blue: #233744;
+    --paper: #eee5d2;
+    --paper-light: #f7f1e5;
+    --gold: #ae9160;
+    --brown: #765b48;
+    --burgundy: #704b4a;
+    --ink: #302d27;
+    --muted: #827967;
+    --border: #d7cbb4;
+    --white: #fffdf7;
+}
+
+* {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+}
+
+body {
+    background: #d9cfba;
+    color: var(--ink);
+    font-family: 'DM Sans', sans-serif;
+    min-height: 100vh;
+}
+
+button, input, textarea, select {
+    font: inherit;
+}
+
+button {
+    cursor: pointer;
+}
+
+.layout {
+    display: flex;
+    min-height: 100vh;
+}
+
+/* SIDEBAR */
+
+.sidebar {
+    width: 255px;
+    flex-shrink: 0;
+    background: var(--green);
+    color: var(--paper);
+    padding: 30px 20px;
+    display: flex;
+    flex-direction: column;
+    min-height: 100vh;
+}
+
+.logo {
+    text-align: center;
+    padding: 10px 0 30px;
+    border-bottom: 1px solid #ffffff25;
+}
+
+.logo-symbol {
+    font-size: 34px;
+    color: var(--gold);
+    margin-bottom: 10px;
+}
+
+.logo h1 {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 27px;
+    line-height: 1.1;
+    font-weight: 600;
+    letter-spacing: 1px;
+}
+
+.logo p {
+    color: #c6b99f;
+    font-size: 9px;
+    letter-spacing: 3px;
+    margin-top: 12px;
+}
+
+.nav-label {
+    color: #b7a88e;
+    font-size: 10px;
+    letter-spacing: 2px;
+    margin: 28px 0 12px 10px;
+}
+
+.nav-button {
+    background: transparent;
+    border: none;
+    color: #ded3bc;
+    text-align: left;
+    padding: 12px 14px;
+    border-radius: 6px;
+    margin-bottom: 4px;
+    width: 100%;
+    font-size: 13px;
+    transition: .2s;
+}
+
+.nav-button:hover,
+.nav-button.active {
+    background: #ffffff17;
+    color: #e4c995;
+}
+
+.nav-button span {
+    display: inline-block;
+    width: 28px;
+}
+
+.sidebar-footer {
+    margin-top: auto;
+    border-top: 1px solid #ffffff25;
+    padding-top: 20px;
+    color: #b7a88e;
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 16px;
+    font-style: italic;
+    text-align: center;
+}
+
+/* MAIN */
+
+.main {
+    flex: 1;
+    min-width: 0;
+    padding: 35px 5%;
+}
+
+.topbar {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 15px;
+    border-bottom: 1px solid var(--border);
+    padding-bottom: 18px;
+    margin-bottom: 30px;
+}
+
+.topbar p {
+    font-size: 11px;
+    letter-spacing: 2px;
+    color: var(--muted);
+}
+
+.date {
+    font-family: 'Cormorant Garamond', serif;
+    color: var(--brown);
+    font-size: 16px;
+}
+
+.page {
+    display: none;
+    animation: fade .3s ease;
+}
+
+.page.active {
+    display: block;
+}
+
+@keyframes fade {
+    from {opacity: 0; transform: translateY(5px);}
+    to {opacity: 1; transform: translateY(0);}
+}
+
+.eyebrow {
+    text-transform: uppercase;
+    color: var(--gold);
+    font-size: 10px;
+    letter-spacing: 3px;
+    margin-bottom: 10px;
+}
+
+h2 {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: clamp(32px, 5vw, 48px);
+    font-weight: 500;
+    color: var(--green);
+    margin-bottom: 12px;
+}
+
+h3 {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 25px;
+    color: var(--green);
+    font-weight: 600;
+}
+
+.description {
+    color: var(--muted);
+    font-size: 13px;
+    line-height: 1.8;
+    max-width: 650px;
+}
+
+/* DASHBOARD */
+
+.hero {
+    background: var(--green);
+    color: var(--paper);
+    padding: 48px;
+    border-radius: 4px;
+    position: relative;
+    overflow: hidden;
+    margin-bottom: 25px;
+}
+
+.hero::after {
+    content: "❧";
+    position: absolute;
+    right: 25px;
+    bottom: -75px;
+    font-size: 220px;
+    color: #ffffff0b;
+    pointer-events: none;
+}
+
+.hero h2 {
+    color: #eee2c9;
+    max-width: 550px;
+}
+
+.hero p {
+    color: #d0c6b0;
+    max-width: 480px;
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 20px;
+    line-height: 1.5;
+}
+
+.hero .eyebrow {
+    color: #d4b77e;
+}
+
+.stats {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 15px;
+    margin-bottom: 30px;
+}
+
+.stat-card {
+    background: var(--paper-light);
+    border: 1px solid var(--border);
+    padding: 22px;
+}
+
+.stat-card strong {
+    display: block;
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 36px;
+    color: var(--green);
+    margin: 8px 0;
+}
+
+.stat-card span {
+    font-size: 10px;
+    letter-spacing: 1px;
+    color: var(--muted);
+    text-transform: uppercase;
+}
+
+.section-heading {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 15px;
+    margin: 30px 0 15px;
+}
+
+.quote {
+    background: #e7dcc6;
+    border-left: 3px solid var(--gold);
+    padding: 23px;
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 22px;
+    color: var(--brown);
+    font-style: italic;
+    margin-top: 25px;
+}
+
+/* CARDS */
+
+.card-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
+    gap: 15px;
+}
+
+.card {
+    background: var(--paper-light);
+    border: 1px solid var(--border);
+    padding: 23px;
+    transition: .2s;
+}
+
+.card:hover {
+    transform: translateY(-3px);
+    border-color: var(--gold);
+}
+
+.card-symbol {
+    font-size: 27px;
+    margin-bottom: 14px;
+    color: var(--gold);
+}
+
+.card h3 {
+    font-size: 23px;
+    margin-bottom: 8px;
+}
+
+.card p {
+    font-size: 12px;
+    color: var(--muted);
+    line-height: 1.7;
+}
+
+.card button {
+    margin-top: 17px;
+}
+
+/* BUTTONS */
+
+.btn {
+    background: var(--green);
+    color: var(--paper);
+    border: 1px solid var(--green);
+    padding: 10px 17px;
+    font-size: 11px;
+    letter-spacing: 1px;
+    transition: .2s;
+}
+
+.btn:hover {
+    background: var(--green-light);
+}
+
+.btn-outline {
+    background: transparent;
+    color: var(--green);
+}
+
+.btn-outline:hover {
+    background: var(--green);
+    color: white;
+}
+
+.actions {
+    display: flex;
+    gap: 10px;
+    flex-wrap: wrap;
+    margin-top: 20px;
+}
+
+/* INPUTS */
+
+.field {
+    margin: 17px 0;
+}
+
+.field label {
+    display: block;
+    color: var(--brown);
+    font-size: 11px;
+    letter-spacing: 1px;
+    margin-bottom: 7px;
+    text-transform: uppercase;
+}
+
+.field input,
+.field textarea,
+.field select {
+    width: 100%;
+    padding: 12px;
+    background: var(--white);
+    border: 1px solid var(--border);
+    color: var(--ink);
+    outline: none;
+    border-radius: 2px;
+}
+
+.field input:focus,
+.field textarea:focus,
+.field select:focus {
+    border-color: var(--gold);
+}
+
+.field textarea {
+    min-height: 110px;
+    resize: vertical;
+    line-height: 1.7;
+}
+
+.search {
+    max-width: 450px;
+    margin: 20px 0;
+}
+
+.form-panel {
+    background: var(--paper-light);
+    border: 1px solid var(--border);
+    padding: 25px;
+    margin-top: 20px;
+}
+
+/* PLANT ENTRIES */
+
+.plant-card {
+    background: var(--paper-light);
+    border: 1px solid var(--border);
+    padding: 20px;
+}
+
+.plant-card h3 {
+    margin-bottom: 5px;
+}
+
+.latin {
+    font-family: 'Cormorant Garamond', serif;
+    font-style: italic;
+    color: var(--burgundy);
+    font-size: 17px;
+    margin-bottom: 12px;
+}
+
+.tag {
+    display: inline-block;
+    padding: 5px 8px;
+    background: #e5dac4;
+    color: var(--brown);
+    font-size: 9px;
+    letter-spacing: 1px;
+    text-transform: uppercase;
+    margin: 3px 3px 3px 0;
+}
+
+.entry-details {
+    background: #e9dfcc;
+    padding: 15px;
+    margin-top: 15px;
+    font-size: 12px;
+    line-height: 1.8;
+    white-space: pre-wrap;
+}
+
+/* CONTENT PANELS */
+
+.paper-panel {
+    background: var(--paper-light);
+    border: 1px solid var(--border);
+    padding: 25px;
+    margin-top: 20px;
+}
+
+.paper-panel p {
+    color: var(--muted);
+    font-size: 13px;
+    line-height: 1.8;
+}
+
+.topic-list {
+    margin-top: 15px;
+}
+
+.topic-item {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    padding: 14px 0;
+    border-bottom: 1px solid var(--border);
+    font-size: 13px;
+}
+
+.topic-item input {
+    accent-color: var(--green);
+    width: 17px;
+    height: 17px;
+}
+
+.progress-bar {
+    height: 8px;
+    background: #d8cbb4;
+    margin-top: 15px;
+}
+
+.progress-fill {
+    height: 100%;
+    background: var(--green-light);
+    width: 0;
+    transition: .3s;
+}
+
+/* FOOTER */
+
+.footer {
+    border-top: 1px solid var(--border);
+    margin-top: 55px;
+    padding: 20px 0;
+    text-align: center;
+    font-family: 'Cormorant Garamond', serif;
+    font-style: italic;
+    color: var(--muted);
+    font-size: 15px;
+}
+
+.small {
+    font-size: 11px;
+    color: var(--muted);
+}
+
+/* RESPONSIVE */
+
+@media(max-width: 760px) {
+    .layout {
+        flex-direction: column;
+    }
+
+    .sidebar {
+        width: 100%;
+        min-height: auto;
+        padding: 15px;
+    }
+
+    .logo {
+        padding: 5px 0 15px;
+    }
+
+    .logo h1 {
+        font-size: 23px;
+    }
+
+    .nav-label, .sidebar-footer {
+        display: none;
+    }
+
+    nav {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 3px;
+        margin-top: 15px;
+    }
+
+    .nav-button {
+        width: auto;
+        padding: 9px;
+        font-size: 11px;
+        margin: 0;
+    }
+
+    .nav-button span {
+        width: auto;
+        margin-right: 4px;
+    }
+
+    .main {
+        padding: 20px;
+    }
+
+    .hero {
+        padding: 30px 23px;
+    }
+
+    .stats {
+        grid-template-columns: 1fr;
+    }
+}
+</style>
+</head>
+
+<body>
+<div class="layout">
+
+<aside class="sidebar">
+
+    <div class="logo">
+        <div class="logo-symbol">❧</div>
+        <h1>The Apothecary's<br>Archive</h1>
+        <p>SCIENTIA NATURAE</p>
+    </div>
+
+    <nav>
+        <div class="nav-label">THE ARCHIVE</div>
+
+        <button class="nav-button active" onclick="showPage('home',this)">
+            <span>⌂</span> Overview
+        </button>
+
+        <button class="nav-button" onclick="showPage('botany',this)">
+            <span>❧</span> Botany
+        </button>
+
+        <button class="nav-button" onclick="showPage('plants',this)">
+            <span>♧</span> Plant index
+        </button>
+
+        <button class="nav-button" onclick="showPage('pharmacology',this)">
+            <span>⚗</span> Pharmacology
+        </button>
+
+        <button class="nav-button" onclick="showPage('toxicology',this)">
+            <span>☠</span> Toxicology
+        </button>
+
+        <button class="nav-button" onclick="showPage('history',this)">
+            <span>⌛</span> History
+        </button>
+
+        <button class="nav-button" onclick="showPage('preparations',this)">
+            <span>♨</span> Preparations
+        </button>
+
+        <div class="nav-label">PERSONAL COLLECTION</div>
+
+        <button class="nav-button" onclick="showPage('notebook',this)">
+            <span>✎</span> Research notebook
+        </button>
+
+        <button class="nav-button" onclick="showPage('glossary',this)">
+            <span>☷</span> Glossary
+        </button>
+
+        <button class="nav-button" onclick="showPage('sources',this)">
+            <span>⌕</span> Sources
+        </button>
+
+        <button class="nav-button" onclick="showPage('progress',this)">
+            <span>✧</span> Study progress
+        </button>
+    </nav>
+
+    <div class="sidebar-footer">
+        "Nature reveals her secrets<br>to those who observe."
+    </div>
+
+</aside>
+
+<main class="main">
+
+    <div class="topbar">
+        <p>PERSONAL BOTANICAL & SCIENTIFIC COLLECTION</p>
+        <div class="date" id="currentDate"></div>
+    </div>
+
+    <!-- HOME -->
+
+    <section class="page active" id="home">
+
+        <div class="hero">
+            <div class="eyebrow">Welcome to your personal archive</div>
+            <h2>A world of plants, science and forgotten knowledge.</h2>
+            <p>
+                A place to study the natural world, discover medicinal
+                plants and explore the history of apothecary.
+            </p>
+            <div class="actions">
+                <button class="btn" onclick="showPage('botany')">
+                    BEGIN YOUR STUDIES
+                </button>
+                <button class="btn btn-outline"
+                    style="color:#eee2c9;border-color:#eee2c9"
+                    onclick="showPage('notebook')">
+                    OPEN NOTEBOOK
+                </button>
+            </div>
+        </div>
+
+        <div class="stats">
+            <div class="stat-card">
+                <span>Plants catalogued</span>
+                <strong id="plantCount">0</strong>
+                <span>In your collection</span>
+            </div>
+
+            <div class="stat-card">
+                <span>Research notes</span>
+                <strong id="noteCount">0</strong>
+                <span>Personal observations</span>
+            </div>
+
+            <div class="stat-card">
+                <span>Topics completed</span>
+                <strong id="completedCount">0</strong>
+                <span>Learning progress</span>
+            </div>
+        </div>
+
+        <div class="section-heading">
+            <h3>Explore the archive</h3>
+        </div>
+
+        <div class="card-grid">
+
+            <div class="card">
+                <div class="card-symbol">❧</div>
+                <h3>Botany</h3>
+                <p>Explore plant anatomy, classification, reproduction and ecology.</p>
+                <button class="btn btn-outline" onclick="showPage('botany')">Explore →</button>
+            </div>
+
+            <div class="card">
+                <div class="card-symbol">♧</div>
+                <h3>Medicinal plants</h3>
+                <p>Build your own botanical encyclopedia and study plant compounds.</p>
+                <button class="btn btn-outline" onclick="showPage('plants')">Explore →</button>
+            </div>
+
+            <div class="card">
+                <div class="card-symbol">⚗</div>
+                <h3>Pharmacology</h3>
+                <p>Learn about active substances, effects and interactions.</p>
+                <button class="btn btn-outline" onclick="showPage('pharmacology')">Explore →</button>
+            </div>
+
+            <div class="card">
+                <div class="card-symbol">⌛</div>
+                <h3>History</h3>
+                <p>Discover ancient remedies and the evolution of apothecaries.</p>
+                <button class="btn btn-outline" onclick="showPage('history')">Explore →</button>
+            </div>
+
+        </div>
+
+        <div class="quote">
+            "The art of healing comes from nature, not from the physician."
+            <div class="small">A thought to accompany your studies.</div>
+        </div>
+
+    </section>
+
+    <!-- BOTANY -->
+
+    <section class="page" id="botany">
+
+        <div class="eyebrow">Volume I · The natural world</div>
+        <h2>Botany</h2>
+        <p class="description">
+            The scientific study of plants: their structure, growth,
+            reproduction, classification and relationships with the
+            environment.
+        </p>
+
+        <div class="paper-panel">
+            <h3>Your botanical studies</h3>
+            <p>
+                Write your own explanations below. You can organize
+                this section into chapters and develop it as you learn.
+            </p>
+
+            <div class="field">
+                <label>Chapter 1 · Introduction to botany</label>
+                <textarea id="botany1" placeholder="Write your notes about the science of botany..."></textarea>
+            </div>
+
+            <div class="field">
+                <label>Chapter 2 · Plant cells</label>
+                <textarea id="botany2" placeholder="Cell wall, chloroplasts, vacuoles..."></textarea>
+            </div>
+
+            <div class="field">
+                <label>Chapter 3 · Plant anatomy</label>
+                <textarea id="botany3" placeholder="Roots, stems, leaves, flowers..."></textarea>
+            </div>
+
+            <div class="field">
+                <label>Chapter 4 · Plant physiology</label>
+                <textarea id="botany4" placeholder="Photosynthesis, respiration, transpiration..."></textarea>
+            </div>
+
+            <div class="field">
+                <label>Chapter 5 · Plant classification</label>
+                <textarea id="botany5" placeholder="Taxonomy, families, genera, species..."></textarea>
+            </div>
+
+            <div class="field">
+                <label>Additional botanical research</label>
+                <textarea id="botany6" placeholder="Anything else you discover..."></textarea>
+            </div>
+
+            <button class="btn" onclick="saveFields('botany')">SAVE BOTANICAL NOTES</button>
+        </div>
+
+    </section>
+
+    <!-- PLANT INDEX -->
+
+    <section class="page" id="plants">
+
+        <div class="eyebrow">Volume II · Flora and materia medica</div>
+        <h2>Plant index</h2>
+        <p class="description">
+            Your personal encyclopedia of plants. Create an entry
+            whenever you study a new species.
+        </p>
+
+        <input class="search field search" id="plantSearch"
+            placeholder="Search your plants..." oninput="renderPlants()">
+
+        <div class="section-heading">
+            <h3>Botanical collection</h3>
+            <button class="btn" onclick="toggleForm('plantForm')">+ NEW PLANT</button>
+        </div>
+
+        <div class="form-panel" id="plantForm" style="display:none">
+
+            <h3>New botanical entry</h3>
+
+            <div class="field">
+                <label>Common name</label>
+                <input id="pName" placeholder="e.g. Common chamomile">
+            </div>
+
+            <div class="field">
+                <label>Scientific name</label>
+                <input id="pLatin" placeholder="e.g. Matricaria chamomilla">
+            </div>
+
+            <div class="field">
+                <label>Botanical family</label>
+                <input id="pFamily" placeholder="e.g. Asteraceae">
+            </div>
+
+            <div class="field">
+                <label>Physical description</label>
+                <textarea id="pDescription" placeholder="Describe the plant's appearance..."></textarea>
+            </div>
+
+            <div class="field">
+                <label>Natural habitat</label>
+                <textarea id="pHabitat" placeholder="Where does it grow?"></textarea>
+            </div>
+
+            <div class="field">
+                <label>Active compounds</label>
+                <textarea id="pCompounds" placeholder="Which chemical compounds are present?"></textarea>
+            </div>
+
+            <div class="field">
+                <label>Traditional uses</label>
+                <textarea id="pTraditional" placeholder="Document historical uses and their sources..."></textarea>
+            </div>
+
+            <div class="field">
+                <label>Modern scientific evidence</label>
+                <textarea id="pResearch" placeholder="What does modern research say? Include evidence quality..."></textarea>
+            </div>
+
+            <div class="field">
+                <label>Toxicity and safety</label>
+                <textarea id="pSafety" placeholder="Known hazards, interactions and safety information..."></textarea>
+            </div>
+
+            <div class="field">
+                <label>Historical significance</label>
+                <textarea id="pHistory" placeholder="Historical and cultural information..."></textarea>
+            </div>
+
+            <div class="field">
+                <label>Sources and references</label>
+                <textarea id="pSources" placeholder="Books, scientific papers, reliable websites..."></textarea>
+            </div>
+
+            <div class="actions">
+                <button class="btn" onclick="addPlant()">SAVE ENTRY</button>
+                <button class="btn btn-outline" onclick="toggleForm('plantForm')">CANCEL</button>
+            </div>
+
+        </div>
+
+        <div class="card-grid" id="plantList"></div>
+
+    </section>
+
+    <!-- PHARMACOLOGY -->
+
+    <section class="page" id="pharmacology">
+
+        <div class="eyebrow">Volume III · The science of substances</div>
+        <h2>Pharmacology</h2>
+        <p class="description">
+            Study how chemical substances interact with living
+            organisms, including substances derived from plants.
+        </p>
+
+        <div class="paper-panel">
+            <h3>Pharmacological research</h3>
+
+            <div class="field">
+                <label>Introduction to pharmacology</label>
+                <textarea id="pharm1" placeholder="Define pharmacology and its main branches..."></textarea>
+            </div>
+
+            <div class="field">
+                <label>Active chemical compounds</label>
+                <textarea id="pharm2" placeholder="Alkaloids, flavonoids, terpenes, tannins..."></textarea>
+            </div>
+
+            <div class="field">
+                <label>Pharmacokinetics</label>
+                <textarea id="pharm3" placeholder="Absorption, distribution, metabolism and excretion..."></textarea>
+            </div>
+
+            <div class="field">
+                <label>Pharmacodynamics</label>
+                <textarea id="pharm4" placeholder="How substances produce their effects..."></textarea>
+            </div>
+
+            <div class="field">
+                <label>Drug interactions</label>
+                <textarea id="pharm5" placeholder="How different substances may interact..."></textarea>
+            </div>
+
+            <div class="field">
+                <label>Research and evidence</label>
+                <textarea id="pharm6" placeholder="Clinical trials, laboratory studies, evidence quality..."></textarea>
+            </div>
+
+            <button class="btn" onclick="saveFields('pharm')">SAVE NOTES</button>
+        </div>
+
+    </section>
+
+    <!-- TOXICOLOGY -->
+
+    <section class="page" id="toxicology">
+
+        <div class="eyebrow">Volume IV · The science of toxicity</div>
+        <h2>Toxicology</h2>
+        <p class="description">
+            The scientific study of harmful effects of chemical,
+            biological and environmental substances.
+        </p>
+
+        <div class="quote">
+            Understanding toxicity is essential to understanding
+            the natural world. Natural does not automatically mean safe.
+        </div>
+
+        <div class="paper-panel">
+            <h3>Research chapters</h3>
+
+            <div class="field">
+                <label>Introduction to toxicology</label>
+                <textarea id="tox1" placeholder="What is toxicology?"></textarea>
+            </div>
+
+            <div class="field">
+                <label>Natural toxins</label>
+                <textarea id="tox2" placeholder="Overview of naturally occurring toxins and their biological roles..."></textarea>
+            </div>
+
+            <div class="field">
+                <label>How toxicity is studied</label>
+                <textarea id="tox3" placeholder="Toxicological testing and scientific assessment..."></textarea>
+            </div>
+
+            <div class="field">
+                <label>Poisoning prevention</label>
+                <textarea id="tox4" placeholder="Safe identification, storage, exposure prevention and emergency principles..."></textarea>
+            </div>
+
+            <div class="field">
+                <label>Case studies</label>
+                <textarea id="tox5" placeholder="Document historical or scientific cases, with references..."></textarea>
+            </div>
+
+            <button class="btn" onclick="saveFields('tox')">SAVE NOTES</button>
+        </div>
+
+    </section>
+
+    <!-- HISTORY -->
+
+    <section class="page" id="history">
+
+        <div class="eyebrow">Volume V · The knowledge of centuries</div>
+        <h2>History of apothecary</h2>
+        <p class="description">
+            Explore how humans have understood plants, illness and
+            healing throughout history.
+        </p>
+
+        <div class="paper-panel">
+            <h3>Historical research</h3>
+
+            <div class="field">
+                <label>Ancient civilizations</label>
+                <textarea id="hist1" placeholder="Ancient Egypt, Greece, China, Mesopotamia..."></textarea>
+            </div>
+
+            <div class="field">
+                <label>Medieval medicine</label>
+                <textarea id="hist2" placeholder="Medieval European medicine and herbal traditions..."></textarea>
+            </div>
+
+            <div class="field">
+                <label>Traditional Chinese medicine</label>
+                <textarea id="hist3" placeholder="Historical development and traditional medical theories..."></textarea>
+            </div>
+
+            <div class="field">
+                <label>Famous herbalists and physicians</label>
+                <textarea id="hist4" placeholder="Dioscorides, Hildegard of Bingen, Shen Nong..."></textarea>
+            </div>
+
+            <div class="field">
+                <label>Evolution of pharmacies</label>
+                <textarea id="hist5" placeholder="How did apothecaries evolve into modern pharmacies?"></textarea>
+            </div>
+
+            <button class="btn" onclick="saveFields('hist')">SAVE NOTES</button>
+        </div>
+
+    </section>
+
+    <!-- PREPARATIONS -->
+
+    <section class="page" id="preparations">
+
+        <div class="eyebrow">Volume VI · Historical preparations</div>
+        <h2>Preparations</h2>
+        <p class="description">
+            Explore the history and scientific principles of
+            herbal preparations and pharmaceutical formulations.
+        </p>
+
+        <div class="paper-panel">
+            <h3>Preparation studies</h3>
+
+            <div class="field">
+                <label>Infusions and decoctions</label>
+                <textarea id="prep1" placeholder="Study the differences, historical context and scientific principles..."></textarea>
+            </div>
+
+            <div class="field">
+                <label>Plant extracts</label>
+                <textarea id="prep2" placeholder="Extraction as a scientific process..."></textarea>
+            </div>
+
+            <div class="field">
+                <label>Ointments and creams</label>
+                <textarea id="prep3" placeholder="Historical and pharmaceutical formulations..."></textarea>
+            </div>
+
+            <div class="field">
+                <label>Preservation and storage</label>
+                <textarea id="prep4" placeholder="Factors affecting the stability of botanical materials..."></textarea>
+            </div>
+
+            <div class="field">
+                <label>Quality and contamination</label>
+                <textarea id="prep5" placeholder="Identification, contamination and quality control..."></textarea>
+            </div>
+
+            <p class="small">
+                These sections are for scientific and historical study,
+                not instructions for preparing or administering medicines.
+            </p>
+
+            <button class="btn" onclick="saveFields('prep')">SAVE NOTES</button>
+        </div>
+
+    </section>
+
+    <!-- NOTEBOOK -->
+
+    <section class="page" id="notebook">
+
+        <div class="eyebrow">Personal collection · Volume VII</div>
+        <h2>Research notebook</h2>
+        <p class="description">
+            Your private space for observations, questions,
+            discoveries and ideas.
+        </p>
+
+        <div class="form-panel">
+            <h3>Write a new entry</h3>
+
+            <div class="field">
+                <label>Entry title</label>
+                <input id="noteTitle" placeholder="What did you discover?">
+            </div>
+
+            <div class="field">
+                <label>Category</label>
+                <select id="noteCategory">
+                    <option>Botany</option>
+                    <option>Medicinal plants</option>
+                    <option>Pharmacology</option>
+                    <option>Toxicology</option>
+                    <option>History</option>
+                    <option>Preparations</option>
+                    <option>Other</option>
+                </select>
+            </div>
+
+            <div class="field">
+                <label>Your research</label>
+                <textarea id="noteContent" placeholder="Write your observations and thoughts here..."></textarea>
+            </div>
+
+            <button class="btn" onclick="addNote()">SAVE NOTE</button>
+        </div>
+
+        <div class="section-heading">
+            <h3>Previous entries</h3>
+        </div>
+
+        <div id="noteList" class="card-grid"></div>
+
+    </section>
+
+    <!-- GLOSSARY -->
+
+    <section class="page" id="glossary">
+
+        <div class="eyebrow">Reference volume · Terminology</div>
+        <h2>Scientific glossary</h2>
+        <p class="description">
+            Build your own dictionary of botanical,
+            pharmaceutical and scientific terms.
+        </p>
+
+        <div class="form-panel">
+            <h3>New definition</h3>
+
+            <div class="field">
+                <label>Scientific term</label>
+                <input id="term" placeholder="e.g. Photosynthesis">
+            </div>
+
+            <div class="field">
+                <label>Definition</label>
+                <textarea id="definition" placeholder="Write your own definition..."></textarea>
+            </div>
+
+            <button class="btn" onclick="addTerm()">ADD TO GLOSSARY</button>
+        </div>
+
+        <input class="field search" id="glossarySearch"
+            placeholder="Search terminology..." oninput="renderGlossary()">
+
+        <div id="glossaryList"></div>
+
+    </section>
+
+    <!-- SOURCES -->
+
+    <section class="page" id="sources">
+
+        <div class="eyebrow">Reference volume · Bibliography</div>
+        <h2>Sources and literature</h2>
+        <p class="description">
+            Record books, scientific publications and reliable
+            websites used in your research.
+        </p>
+
+        <div class="form-panel">
+            <h3>Register a source</h3>
+
+            <div class="field">
+                <label>Title</label>
+                <input id="sourceTitle" placeholder="Book or article title">
+            </div>
+
+            <div class="field">
+                <label>Author / organization</label>
+                <input id="sourceAuthor" placeholder="Author or institution">
+            </div>
+
+            <div class="field">
+                <label>Type</label>
+                <select id="sourceType">
+                    <option>Book</option>
+                    <option>Scientific paper</option>
+                    <option>Academic website</option>
+                    <option>Encyclopedia</option>
+                    <option>Other</option>
+                </select>
+            </div>
+
+            <div class="field">
+                <label>URL or publication details</label>
+                <input id="sourceURL" placeholder="Link, DOI, publisher or year">
+            </div>
+
+            <div class="field">
+                <label>Notes</label>
+                <textarea id="sourceNotes" placeholder="What information did you use from this source?"></textarea>
+            </div>
+
+            <button class="btn" onclick="addSource()">SAVE SOURCE</button>
+        </div>
+
+        <div class="section-heading">
+            <h3>Your bibliography</h3>
+        </div>
+
+        <div id="sourceList" class="card-grid"></div>
+
+    </section>
+
+    <!-- PROGRESS -->
+
+    <section class="page" id="progress">
+
+        <div class="eyebrow">Personal development · Volume VIII</div>
+        <h2>Study progress</h2>
+        <p class="description">
+            Follow your progress as you build your knowledge.
+            Mark a subject as completed when you have studied it.
+        </p>
+
+        <div class="paper-panel">
+            <h3>Your learning checklist</h3>
+
+            <div class="progress-bar">
+                <div class="progress-fill" id="progressFill"></div>
+            </div>
+
+            <p id="progressText" style="margin-top:10px">0% completed</p>
+
+            <div class="topic-list" id="topicList"></div>
+        </div>
+
+    </section>
+
+    <div class="footer">
+        Scientia naturae · A personal collection of knowledge
+    </div>
+
+</main>
+</div>
+
+<script>
+
+/* BASIC NAVIGATION */
+
+function showPage(id, button) {
+    document.querySelectorAll('.page').forEach(page => {
+        page.classList.remove('active');
+    });
+
+    document.getElementById(id).classList.add('active');
+
+    document.querySelectorAll('.nav-button').forEach(btn => {
+        btn.classList.remove('active');
+    });
+
+    if (button) {
+        button.classList.add('active');
+    } else {
+        document.querySelectorAll('.nav-button').forEach(btn => {
+            if (btn.getAttribute('onclick')?.includes("'" + id + "'")) {
+                btn.classList.add('active');
+            }
+        });
+    }
+
+    window.scrollTo(0,0);
+}
+
+function toggleForm(id) {
+    const form = document.getElementById(id);
+    form.style.display =
+        form.style.display === 'none' ? 'block' : 'none';
+}
+
+/* DATE */
+
+document.getElementById('currentDate').textContent =
+    new Date().toLocaleDateString('en-GB', {
+        day:'numeric',
+        month:'long',
+        year:'numeric'
+    });
+
+/* STORAGE */
+
+function getData(key) {
+    return JSON.parse(localStorage.getItem(key) || '[]');
+}
+
+function saveData(key, data) {
+    localStorage.setItem(key, JSON.stringify(data));
+}
+
+/* IMPROVED SAVE FIELDS FUNCTION */
+
+function saveFields(prefix) {
+    document.querySelectorAll('textarea[id^="' + prefix + '"]').forEach(field => {
+        localStorage.setItem(field.id, field.value);
+    });
+
+    alert('Your research has been saved.');
+}
+
+function loadFields() {
+    document.querySelectorAll('textarea[id], input[id]').forEach(field => {
+        const saved = localStorage.getItem(field.id);
+        if (saved !== null) field.value = saved;
+    });
+}
+
+/* PLANTS */
+
+function addPlant() {
+    const name = document.getElementById('pName').value.trim();
+    const latin = document.getElementById('pLatin').value.trim();
+
+    if (!name || !latin) {
+        alert('Please enter at least a common and scientific name.');
+        return;
+    }
+
+    const plants = getData('plants');
+
+    plants.push({
+        id: Date.now(),
+        name,
+        latin,
+        family: pFamily.value,
+        description: pDescription.value,
+        habitat: pHabitat.value,
+        compounds: pCompounds.value,
+        traditional: pTraditional.value,
+        research: pResearch.value,
+        safety: pSafety.value,
+        history: pHistory.value,
+        sources: pSources.value
+    });
+
+    saveData('plants', plants);
+
+    document.querySelectorAll('#plantForm input, #plantForm textarea')
+        .forEach(el => el.value = '');
+
+    toggleForm('plantForm');
+    renderPlants();
+    updateStats();
+}
+
+function renderPlants() {
+    const plants = getData('plants');
+    const search = document.getElementById('plantSearch').value.toLowerCase();
+
+    const filtered = plants.filter(plant =>
+        (plant.name + ' ' + plant.latin + ' ' + plant.family)
+        .toLowerCase().includes(search)
+    );
+
+    const list = document.getElementById('plantList');
+    list.innerHTML = '';
+
+    if (!filtered.length) {
+        list.innerHTML = '<p class="small">No plants found. Add your first botanical entry.</p>';
+    }
+
+    filtered.forEach(plant => {
+        const card = document.createElement('div');
+        card.className = 'plant-card';
+
+        const heading = document.createElement('h3');
+        heading.textContent = plant.name;
+
+        const latin = document.createElement('div');
+        latin.className = 'latin';
+        latin.textContent = plant.latin;
+
+        const tag = document.createElement('span');
+        tag.className = 'tag';
+        tag.textContent = plant.family || 'Unclassified';
+
+        const details = document.createElement('div');
+        details.className = 'entry-details';
+        details.hidden = true;
+
+        const fields = [
+            ['Description', plant.description],
+            ['Habitat', plant.habitat],
+            ['Active compounds', plant.compounds],
+            ['Traditional uses', plant.traditional],
+            ['Modern research', plant.research],
+            ['Toxicity and safety', plant.safety],
+            ['History', plant.history],
+            ['Sources', plant.sources]
+        ];
+
+        fields.forEach(([label, value]) => {
+            if (!value) return;
+            const paragraph = document.createElement('p');
+            paragraph.style.marginBottom = '10px';
+
+            const strong = document.createElement('strong');
+            strong.textContent = label + ': ';
+
+            paragraph.appendChild(strong);
+            paragraph.appendChild(document.createTextNode(value));
+            details.appendChild(paragraph);
+        });
+
+        const actions = document.createElement('div');
+        actions.className = 'actions';
+
+        const view = document.createElement('button');
+        view.className = 'btn btn-outline';
+        view.textContent = 'VIEW DETAILS';
+        view.onclick = () => {
+            details.hidden = !details.hidden;
+            view.textContent = details.hidden ? 'VIEW DETAILS' : 'HIDE DETAILS';
+        };
+
+        const remove = document.createElement('button');
+        remove.className = 'btn btn-outline';
+        remove.textContent = 'DELETE';
+        remove.onclick = () => {
+            if (!confirm('Delete this plant entry?')) return;
+            saveData('plants', getData('plants').filter(p => p.id !== plant.id));
+            renderPlants();
+            updateStats();
+        };
+
+        actions.append(view, remove);
+        card.append(heading, latin, tag, actions, details);
+        list.appendChild(card);
+    });
+}
+
+/* NOTEBOOK */
+
+function addNote() {
+    const title = document.getElementById('noteTitle').value.trim();
+    const content = document.getElementById('noteContent').value.trim();
+
+    if (!title || !content) {
+        alert('Please add a title and some research.');
+        return;
+    }
+
+    const notes = getData('notes');
+
+    notes.unshift({
+        id: Date.now(),
+        title,
+        category: document.getElementById('noteCategory').value,
+        content,
+        date: new Date().toLocaleDateString()
+    });
+
+    saveData('notes', notes);
+
+    document.getElementById('noteTitle').value = '';
+    document.getElementById('noteContent').value = '';
+
+    renderNotes();
+    updateStats();
+}
+
+function renderNotes() {
+    const list = document.getElementById('noteList');
+    list.innerHTML = '';
+
+    getData('notes').forEach(note => {
+        const card = document.createElement('div');
+        card.className = 'card';
+
+        const title = document.createElement('h3');
+        title.textContent = note.title;
+
+        const category = document.createElement('span');
+        category.className = 'tag';
+        category.textContent = note.category;
+
+        const date = document.createElement('p');
+        date.textContent = note.date;
+
+        const content = document.createElement('p');
+        content.style.marginTop = '12px';
+        content.style.whiteSpace = 'pre-wrap';
+        content.textContent = note.content;
+
+        const remove = document.createElement('button');
+        remove.className = 'btn btn-outline';
+        remove.textContent = 'DELETE';
+        remove.style.marginTop = '15px';
+
+        remove.onclick = () => {
+            if (!confirm('Delete this note?')) return;
+            saveData('notes', getData('notes').filter(n => n.id !== note.id));
+            renderNotes();
+            updateStats();
+        };
+
+        card.append(title, category, date, content, remove);
+        list.appendChild(card);
+    });
+
+    if (!getData('notes').length) {
+        list.innerHTML = '<p class="small">Your notebook is empty. Start writing!</p>';
+    }
+}
+
+/* GLOSSARY */
+
+function addTerm() {
+    const term = document.getElementById('term').value.trim();
+    const definition = document.getElementById('definition').value.trim();
+
+    if (!term || !definition) {
+        alert('Please complete both fields.');
+        return;
+    }
+
+    const glossary = getData('glossary');
+
+    glossary.push({id:Date.now(), term, definition});
+    saveData('glossary', glossary);
+
+    document.getElementById('term').value = '';
+    document.getElementById('definition').value = '';
+
+    renderGlossary();
+}
+
+function renderGlossary() {
+    const list = document.getElementById('glossaryList');
+    const search = document.getElementById('glossarySearch').value.toLowerCase();
+
+    list.innerHTML = '';
+
+    const terms = getData('glossary')
+        .filter(t => (t.term + t.definition).toLowerCase().includes(search))
+        .sort((a,b) => a.term.localeCompare(b.term));
+
+    terms.forEach(item => {
+        const panel = document.createElement('div');
+        panel.className = 'paper-panel';
+
+        const title = document.createElement('h3');
+        title.textContent = item.term;
+
+        const definition = document.createElement('p');
+        definition.textContent = item.definition;
+        definition.style.marginTop = '10px';
+
+        const remove = document.createElement('button');
+        remove.className = 'btn btn-outline';
+        remove.textContent = 'DELETE';
+        remove.style.marginTop = '12px';
+
+        remove.onclick = () => {
+            saveData('glossary', getData('glossary').filter(t => t.id !== item.id));
+            renderGlossary();
+        };
+
+        panel.append(title, definition, remove);
+        list.appendChild(panel);
+    });
+}
+
+/* SOURCES */
+
+function addSource() {
+    const title = document.getElementById('sourceTitle').value.trim();
+
+    if (!title) {
+        alert('Please enter a source title.');
+        return;
+    }
+
+    const sources = getData('sources');
+
+    sources.push({
+        id:Date.now(),
+        title,
+        author:sourceAuthor.value,
+        type:sourceType.value,
+        url:sourceURL.value,
+        notes:sourceNotes.value
+    });
+
+    saveData('sources', sources);
+
+    document.querySelectorAll('#sources input, #sources textarea')
+        .forEach(el => el.value = '');
+
+    renderSources();
+}
+
+function renderSources() {
+    const list = document.getElementById('sourceList');
+    list.innerHTML = '';
+
+    getData('sources').forEach(source => {
+        const card = document.createElement('div');
+        card.className = 'card';
+
+        const title = document.createElement('h3');
+        title.textContent = source.title;
+
+        const author = document.createElement('p');
+        author.textContent = source.author;
+
+        const tag = document.createElement('span');
+        tag.className = 'tag';
+        tag.textContent = source.type;
+
+        const details = document.createElement('p');
+        details.style.marginTop = '12px';
+        details.textContent = [source.url, source.notes].filter(Boolean).join(' · ');
+
+        const remove = document.createElement('button');
+        remove.className = 'btn btn-outline';
+        remove.textContent = 'DELETE';
+        remove.style.marginTop = '15px';
+
+        remove.onclick = () => {
+            saveData('sources', getData('sources').filter(s => s.id !== source.id));
+            renderSources();
+        };
+
+        card.append(title, author, tag, details, remove);
+        list.appendChild(card);
+    });
+}
+
+/* STUDY PROGRESS */
+
+const topics = [
+    'Introduction to botany',
+    'Plant cell structure',
+    'Plant tissues',
+    'Roots and their functions',
+    'Stems and their functions',
+    'Leaves and photosynthesis',
+    'Flowers and reproduction',
+    'Seeds and germination',
+    'Plant classification',
+    'Plant ecology',
+    'Introduction to medicinal plants',
+    'Plant identification',
+    'Plant chemical compounds',
+    'Introduction to pharmacology',
+    'Pharmacokinetics',
+    'Pharmacodynamics',
+    'Introduction to toxicology',
+    'Natural toxins',
+    'Poisoning prevention',
+    'History of apothecary',
+    'Traditional Chinese medicine',
+    'History of European herbalism',
+    'Herbal preparations',
+    'Scientific research methods'
+];
+
+function renderProgress() {
+    const list = document.getElementById('topicList');
+    list.innerHTML = '';
+
+    const completed = getData('completed');
+
+    topics.forEach((topic,index) => {
+        const label = document.createElement('label');
+        label.className = 'topic-item';
+
+        const checkbox = document.createElement('input');
+        checkbox.type = 'checkbox';
+        checkbox.checked = completed.includes(index);
+
+        checkbox.onchange = () => {
+            let updated = getData('completed');
+
+            if (checkbox.checked) {
+                if (!updated.includes(index)) updated.push(index);
+            } else {
+                updated = updated.filter(i => i !== index);
+            }
+
+            saveData('completed', updated);
+            updateStats();
+        };
+
+        const text = document.createElement('span');
+        text.textContent = topic;
+
+        label.append(checkbox,text);
+        list.appendChild(label);
+    });
+
+    updateStats();
+}
+
+function updateStats() {
+    const plants = getData('plants').length;
+    const notes = getData('notes').length;
+    const completed = getData('completed').length;
+
+    document.getElementById('plantCount').textContent = plants;
+    document.getElementById('noteCount').textContent = notes;
+    document.getElementById('completedCount').textContent = completed;
+
+    const percentage = Math.round(completed / topics.length * 100);
+
+    document.getElementById('progressFill').style.width = percentage + '%';
+    document.getElementById('progressText').textContent =
+        percentage + '% completed (' + completed + '/' + topics.length + ' topics)';
+}
+
+/* INITIALIZATION */
+
+loadFields();
+renderPlants();
+renderNotes();
+renderGlossary();
+renderSources();
+renderProgress();
+updateStats();
+
+</script>
+</body>
+</html>
