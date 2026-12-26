@@ -1,0 +1,633 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Toxicology | The Apothecary Encyclopaedia</title>
+
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;500;600;700&family=IM+Fell+English:ital@0;1&family=Libre+Baskerville:wght@400;700&display=swap');
+
+:root {
+    --forest: #172a22;
+    --forest-light: #233b30;
+    --forest-dark: #101e18;
+    --gold: #c4a46a;
+    --gold-light: #dfc99d;
+    --paper: #eee5d2;
+    --ink: #292b23;
+    --muted: #777260;
+}
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+html {
+    scroll-behavior: smooth;
+}
+
+body {
+    background: var(--paper);
+    color: var(--ink);
+    font-family: 'Libre Baskerville', serif;
+    line-height: 1.7;
+}
+
+.page {
+    min-height: 100vh;
+    background:
+        radial-gradient(ellipse at top, rgba(196,164,106,0.12), transparent 55%),
+        var(--paper);
+}
+
+/* HEADER */
+
+header {
+    background: var(--forest);
+    color: var(--paper);
+    border-bottom: 3px solid var(--gold);
+    padding: 22px 8%;
+}
+
+.header-inner {
+    max-width: 1250px;
+    margin: auto;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 20px;
+}
+
+.logo {
+    color: var(--gold-light);
+    font-family: 'IM Fell English', serif;
+    font-size: 23px;
+    letter-spacing: 1px;
+    text-decoration: none;
+}
+
+.header-label {
+    color: #b7b6a4;
+    font-size: 10px;
+    letter-spacing: 3px;
+    text-transform: uppercase;
+}
+
+/* NAVIGATION */
+
+.navigation {
+    background: var(--forest-light);
+    border-bottom: 1px solid rgba(196,164,106,0.35);
+    padding: 12px 8%;
+}
+
+.navigation-inner {
+    max-width: 1250px;
+    margin: auto;
+    display: flex;
+    gap: 25px;
+    flex-wrap: wrap;
+}
+
+.navigation a {
+    color: var(--gold-light);
+    text-decoration: none;
+    text-transform: uppercase;
+    letter-spacing: 2px;
+    font-size: 9px;
+    transition: color 0.2s;
+}
+
+.navigation a:hover {
+    color: white;
+}
+
+/* HERO */
+
+.hero {
+    background:
+        linear-gradient(rgba(16,30,24,0.91), rgba(16,30,24,0.96)),
+        var(--forest);
+    color: var(--paper);
+    text-align: center;
+    padding: 75px 20px 80px;
+    border-bottom: 1px solid var(--gold);
+}
+
+.eyebrow {
+    color: var(--gold);
+    text-transform: uppercase;
+    letter-spacing: 5px;
+    font-size: 10px;
+    margin-bottom: 18px;
+}
+
+.hero h1 {
+    font-family: 'IM Fell English', serif;
+    font-size: clamp(48px, 7vw, 72px);
+    font-weight: 400;
+    color: var(--gold-light);
+    line-height: 1.1;
+}
+
+.hero-line {
+    width: 85px;
+    height: 1px;
+    background: var(--gold);
+    margin: 25px auto;
+}
+
+.hero p {
+    max-width: 650px;
+    margin: auto;
+    color: #d5d0bf;
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 22px;
+}
+
+/* MAIN */
+
+main {
+    max-width: 1150px;
+    margin: auto;
+    padding: 65px 30px 90px;
+}
+
+.introduction {
+    max-width: 800px;
+    margin: 0 auto 65px;
+    text-align: center;
+}
+
+.introduction h2 {
+    font-family: 'IM Fell English', serif;
+    font-size: 36px;
+    font-weight: 400;
+    color: var(--forest);
+    margin-bottom: 15px;
+}
+
+.introduction p {
+    color: var(--muted);
+    font-size: 12px;
+    line-height: 2;
+}
+
+/* SECTION HEADINGS */
+
+.section-heading {
+    display: flex;
+    align-items: center;
+    gap: 18px;
+    margin: 45px 0 22px;
+    padding-bottom: 12px;
+    border-bottom: 1px solid #c8b994;
+}
+
+.section-number {
+    color: #a38a5b;
+    font-family: 'IM Fell English', serif;
+    font-size: 19px;
+}
+
+.section-heading h2 {
+    color: var(--forest);
+    font-family: 'IM Fell English', serif;
+    font-size: 29px;
+    font-weight: 400;
+}
+
+/* TOPIC LIST */
+
+.topic-list {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 15px;
+}
+
+.topic {
+    display: flex;
+    align-items: flex-start;
+    gap: 18px;
+    padding: 22px 24px;
+    border: 1px solid #c8b994;
+    background: rgba(255,255,255,0.22);
+    color: var(--ink);
+    transition: 0.25s ease;
+}
+
+.topic:hover {
+    background: #f5eddd;
+    border-color: var(--gold);
+    transform: translateY(-3px);
+    box-shadow: 0 8px 18px rgba(37,43,32,0.06);
+}
+
+.topic-number {
+    color: #a38a5b;
+    font-family: 'IM Fell English', serif;
+    font-size: 19px;
+    min-width: 28px;
+}
+
+.topic-content h3 {
+    font-family: 'IM Fell English', serif;
+    color: var(--forest);
+    font-size: 23px;
+    font-weight: 400;
+    margin-bottom: 4px;
+}
+
+.topic-content p {
+    color: var(--muted);
+    font-size: 10px;
+    line-height: 1.8;
+}
+
+.topic-status {
+    display: inline-block;
+    margin-top: 9px;
+    color: #927b51;
+    text-transform: uppercase;
+    font-size: 8px;
+    letter-spacing: 2px;
+}
+
+/* FUTURE TOPICS */
+
+.upcoming {
+    padding: 22px 25px;
+    border: 1px dashed #b9a77f;
+    background: rgba(255,255,255,0.12);
+    color: var(--muted);
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 19px;
+    text-align: center;
+    margin-top: 20px;
+}
+
+/* FOOTER */
+
+footer {
+    background: var(--forest-dark);
+    color: #b9b29f;
+    text-align: center;
+    padding: 35px 20px;
+    border-top: 3px solid var(--gold);
+}
+
+footer h3 {
+    color: var(--gold-light);
+    font-family: 'IM Fell English', serif;
+    font-size: 25px;
+    font-weight: 400;
+    margin-bottom: 8px;
+}
+
+footer p {
+    font-size: 10px;
+    letter-spacing: 1px;
+}
+
+/* RESPONSIVE */
+
+@media (max-width: 700px) {
+    .header-inner {
+        flex-direction: column;
+        text-align: center;
+    }
+
+    .navigation-inner {
+        justify-content: center;
+    }
+
+    .hero {
+        padding: 60px 20px;
+    }
+
+    main {
+        padding: 45px 18px 65px;
+    }
+
+    .topic-list {
+        grid-template-columns: 1fr;
+    }
+
+    .section-heading h2 {
+        font-size: 25px;
+    }
+}
+</style>
+</head>
+
+<body>
+<div class="page">
+
+<header>
+    <div class="header-inner">
+        <a class="logo" href="../index.html">
+            The Apothecary Encyclopaedia
+        </a>
+        <div class="header-label">
+            A study of plants, medicine & history
+        </div>
+    </div>
+</header>
+
+<nav class="navigation">
+    <div class="navigation-inner">
+        <a href="../index.html">← Main library</a>
+        <a href="botany.html">Botany</a>
+        <a href="pharmacology.html">Pharmacology</a>
+        <a href="toxicology.html">Toxicology</a>
+    </div>
+</nav>
+
+<section class="hero">
+    <div class="eyebrow">Volume III · The Science of Toxicity</div>
+
+    <h1>Toxicology</h1>
+
+    <div class="hero-line"></div>
+
+    <p>
+        The study of harmful substances, their effects
+        on living organisms and the science of safety.
+    </p>
+</section>
+
+<main>
+
+    <section class="introduction">
+        <h2>About Toxicology</h2>
+
+        <p>
+            Toxicology is the scientific study of the harmful
+            effects of chemical, biological and physical agents
+            on living organisms.
+
+            It examines how exposure occurs, how substances
+            interact with biological systems and how potential
+            risks can be recognised and prevented.
+
+            Toxicology is closely connected to pharmacology,
+            chemistry, biology and medicine. It is also important
+            in understanding why some natural substances can
+            be harmful despite their plant origins.
+        </p>
+    </section>
+
+    <!-- CHAPTER 01 -->
+
+    <div class="section-heading">
+        <span class="section-number">I.</span>
+        <h2>Foundations of Toxicology</h2>
+    </div>
+
+    <div class="topic-list">
+
+        <div class="topic">
+            <span class="topic-number">01</span>
+            <div class="topic-content">
+                <h3>What Is Toxicology?</h3>
+                <p>
+                    The definition, history and main branches
+                    of toxicological science.
+                </p>
+                <span class="topic-status">Coming soon</span>
+            </div>
+        </div>
+
+        <div class="topic">
+            <span class="topic-number">02</span>
+            <div class="topic-content">
+                <h3>What Is a Toxin?</h3>
+                <p>
+                    Understanding toxic substances
+                    and the terminology used in toxicology.
+                </p>
+                <span class="topic-status">Coming soon</span>
+            </div>
+        </div>
+
+        <div class="topic">
+            <span class="topic-number">03</span>
+            <div class="topic-content">
+                <h3>Natural and Synthetic Toxins</h3>
+                <p>
+                    An overview of toxic substances
+                    from natural and human-made sources.
+                </p>
+                <span class="topic-status">Coming soon</span>
+            </div>
+        </div>
+
+        <div class="topic">
+            <span class="topic-number">04</span>
+            <div class="topic-content">
+                <h3>Branches of Toxicology</h3>
+                <p>
+                    An introduction to environmental,
+                    clinical and other areas of toxicology.
+                </p>
+                <span class="topic-status">Coming soon</span>
+            </div>
+        </div>
+
+    </div>
+
+    <!-- CHAPTER 02 -->
+
+    <div class="section-heading">
+        <span class="section-number">II.</span>
+        <h2>Toxicity and Exposure</h2>
+    </div>
+
+    <div class="topic-list">
+
+        <div class="topic">
+            <span class="topic-number">05</span>
+            <div class="topic-content">
+                <h3>What Is Toxicity?</h3>
+                <p>
+                    The concept of toxicity and the factors
+                    that influence harmful effects.
+                </p>
+                <span class="topic-status">Coming soon</span>
+            </div>
+        </div>
+
+        <div class="topic">
+            <span class="topic-number">06</span>
+            <div class="topic-content">
+                <h3>Routes of Exposure</h3>
+                <p>
+                    The general ways substances can enter
+                    or contact the body.
+                </p>
+                <span class="topic-status">Coming soon</span>
+            </div>
+        </div>
+
+        <div class="topic">
+            <span class="topic-number">07</span>
+            <div class="topic-content">
+                <h3>Acute and Chronic Toxicity</h3>
+                <p>
+                    Differences between short-term
+                    and long-term toxic effects.
+                </p>
+                <span class="topic-status">Coming soon</span>
+            </div>
+        </div>
+
+        <div class="topic">
+            <span class="topic-number">08</span>
+            <div class="topic-content">
+                <h3>Risk and Hazard</h3>
+                <p>
+                    Understanding the difference between
+                    a potential hazard and an actual risk.
+                </p>
+                <span class="topic-status">Coming soon</span>
+            </div>
+        </div>
+
+    </div>
+
+    <!-- CHAPTER 03 -->
+
+    <div class="section-heading">
+        <span class="section-number">III.</span>
+        <h2>Plant Toxicology</h2>
+    </div>
+
+    <div class="topic-list">
+
+        <div class="topic">
+            <span class="topic-number">09</span>
+            <div class="topic-content">
+                <h3>Why Plants Produce Chemical Defences</h3>
+                <p>
+                    The ecological role of plant compounds
+                    in protection and survival.
+                </p>
+                <span class="topic-status">Coming soon</span>
+            </div>
+        </div>
+
+        <div class="topic">
+            <span class="topic-number">10</span>
+            <div class="topic-content">
+                <h3>Toxic Plants</h3>
+                <p>
+                    An introduction to plants containing
+                    substances that may be harmful.
+                </p>
+                <span class="topic-status">Coming soon</span>
+            </div>
+        </div>
+
+        <div class="topic">
+            <span class="topic-number">11</span>
+            <div class="topic-content">
+                <h3>Plant Poisoning and Safety</h3>
+                <p>
+                    Recognising plant-related hazards
+                    and understanding prevention.
+                </p>
+                <span class="topic-status">Coming soon</span>
+            </div>
+        </div>
+
+        <div class="topic">
+            <span class="topic-number">12</span>
+            <div class="topic-content">
+                <h3>Medicinal Plants and Toxicity</h3>
+                <p>
+                    Why medicinal plants also require
+                    careful scientific evaluation.
+                </p>
+                <span class="topic-status">Coming soon</span>
+            </div>
+        </div>
+
+    </div>
+
+    <!-- CHAPTER 04 -->
+
+    <div class="section-heading">
+        <span class="section-number">IV.</span>
+        <h2>Biological Effects and Safety</h2>
+    </div>
+
+    <div class="topic-list">
+
+        <div class="topic">
+            <span class="topic-number">13</span>
+            <div class="topic-content">
+                <h3>How Toxic Substances Affect Cells</h3>
+                <p>
+                    An overview of cellular responses
+                    to harmful substances.
+                </p>
+                <span class="topic-status">Coming soon</span>
+            </div>
+        </div>
+
+        <div class="topic">
+            <span class="topic-number">14</span>
+            <div class="topic-content">
+                <h3>Organs and Toxic Effects</h3>
+                <p>
+                    How different organs may respond
+                    to harmful exposures.
+                </p>
+                <span class="topic-status">Coming soon</span>
+            </div>
+        </div>
+
+        <div class="topic">
+            <span class="topic-number">15</span>
+            <div class="topic-content">
+                <h3>Poison Prevention</h3>
+                <p>
+                    Principles of safe storage,
+                    identification and prevention of exposure.
+                </p>
+                <span class="topic-status">Coming soon</span>
+            </div>
+        </div>
+
+        <div class="topic">
+            <span class="topic-number">16</span>
+            <div class="topic-content">
+                <h3>Principles of Toxicological Research</h3>
+                <p>
+                    How scientists investigate harmful effects
+                    and evaluate safety.
+                </p>
+                <span class="topic-status">Coming soon</span>
+            </div>
+        </div>
+
+    </div>
+
+    <div class="upcoming">
+        More toxicological chapters will be added as the encyclopaedia grows.
+    </div>
+
+</main>
+
+<footer>
+    <h3>The Apothecary Encyclopaedia</h3>
+    <p>VOLUME III · TOXICOLOGY</p>
+</footer>
+
+</div>
+</body>
+</html>
