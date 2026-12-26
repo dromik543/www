@@ -1,497 +1,535 @@
 
 <!DOCTYPE html>
 <html lang="en">
+
 <head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>The Apothecary Encyclopaedia</title>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
 
-<style>
-@import url('https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;500;600;700&family=IM+Fell+English:ital@0;1&family=Libre+Baskerville:wght@400;700&display=swap');
+    <title>The Apothecary Encyclopaedia</title>
 
-:root {
-    --forest: #172a22;
-    --forest-light: #233b30;
-    --forest-dark: #101e18;
-    --gold: #c4a46a;
-    --gold-light: #dfc99d;
-    --paper: #eee5d2;
-    --paper-dark: #d9cdb5;
-    --ink: #292b23;
-    --muted: #8d8a76;
-}
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;500;600;700&family=IM+Fell+English:ital@0;1&family=Libre+Baskerville:wght@400;700&display=swap');
 
-* {
-    margin: 0;
-    padding: 0;
-    box-sizing: border-box;
-}
+        :root {
+            --forest: #172a22;
+            --forest-light: #233b30;
+            --forest-dark: #101e18;
+            --gold: #c4a46a;
+            --gold-light: #dfc99d;
+            --paper: #eee5d2;
+            --paper-dark: #d9cdb5;
+            --ink: #292b23;
+            --muted: #8d8a76;
+        }
 
-html {
-    scroll-behavior: smooth;
-}
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
 
-body {
-    background: var(--paper);
-    color: var(--ink);
-    font-family: 'Libre Baskerville', serif;
-    line-height: 1.7;
-}
+        html {
+            scroll-behavior: smooth;
+        }
 
-/* DECORATIVE BACKGROUND */
+        body {
+            background: var(--paper);
+            color: var(--ink);
+            font-family: 'Libre Baskerville', serif;
+            line-height: 1.7;
+        }
 
-.page {
-    min-height: 100vh;
-    background:
-        radial-gradient(ellipse at top, rgba(196,164,106,0.12), transparent 55%),
-        var(--paper);
-}
+        /* DECORATIVE BACKGROUND */
 
-/* HEADER */
+        .page {
+            min-height: 100vh;
+            background:
+                radial-gradient(ellipse at top, rgba(196,164,106,0.12), transparent 55%),
+                var(--paper);
+        }
 
-header {
-    background: var(--forest);
-    color: var(--paper);
-    border-bottom: 3px solid var(--gold);
-    padding: 22px 8%;
-}
+        /* HEADER */
 
-.header-inner {
-    max-width: 1250px;
-    margin: auto;
-    display: flex;
-    justify-content: space-between;
-    align-items: center;
-    gap: 20px;
-}
+        header {
+            background: var(--forest);
+            color: var(--paper);
+            border-bottom: 3px solid var(--gold);
+            padding: 22px 8%;
+        }
 
-.logo {
-    color: var(--gold-light);
-    font-family: 'IM Fell English', serif;
-    font-size: 23px;
-    letter-spacing: 1px;
-}
+        .header-inner {
+            max-width: 1250px;
+            margin: auto;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            gap: 20px;
+        }
 
-.header-label {
-    color: #b7b6a4;
-    font-size: 10px;
-    letter-spacing: 3px;
-    text-transform: uppercase;
-}
+        .logo {
+            color: var(--gold-light);
+            font-family: 'IM Fell English', serif;
+            font-size: 23px;
+            letter-spacing: 1px;
+            text-decoration: none;
+        }
 
-/* HERO */
+        .header-label {
+            color: #b7b6a4;
+            font-size: 10px;
+            letter-spacing: 3px;
+            text-transform: uppercase;
+        }
 
-.hero {
-    background:
-        linear-gradient(rgba(16,30,24,0.92), rgba(16,30,24,0.96)),
-        var(--forest);
-    color: var(--paper);
-    text-align: center;
-    padding: 105px 20px 100px;
-    border-bottom: 1px solid var(--gold);
-    position: relative;
-}
+        /* HERO */
 
-.hero::before,
-.hero::after {
-    content: "✧";
-    position: absolute;
-    color: var(--gold);
-    font-size: 28px;
-    top: 50%;
-    transform: translateY(-50%);
-}
+        .hero {
+            background:
+                linear-gradient(rgba(16,30,24,0.92), rgba(16,30,24,0.96)),
+                var(--forest);
+            color: var(--paper);
+            text-align: center;
+            padding: 105px 20px 100px;
+            border-bottom: 1px solid var(--gold);
+            position: relative;
+        }
 
-.hero::before {
-    left: 10%;
-}
+        .hero::before,
+        .hero::after {
+            content: "✧";
+            position: absolute;
+            color: var(--gold);
+            font-size: 28px;
+            top: 50%;
+            transform: translateY(-50%);
+        }
 
-.hero::after {
-    right: 10%;
-}
+        .hero::before {
+            left: 10%;
+        }
 
-.eyebrow {
-    color: var(--gold);
-    text-transform: uppercase;
-    letter-spacing: 5px;
-    font-size: 11px;
-    margin-bottom: 20px;
-}
+        .hero::after {
+            right: 10%;
+        }
 
-.hero h1 {
-    font-family: 'IM Fell English', serif;
-    font-size: clamp(43px, 7vw, 76px);
-    font-weight: 400;
-    line-height: 1.1;
-    color: var(--gold-light);
-    margin-bottom: 24px;
-}
+        .eyebrow {
+            color: var(--gold);
+            text-transform: uppercase;
+            letter-spacing: 5px;
+            font-size: 11px;
+            margin-bottom: 20px;
+        }
 
-.hero p {
-    max-width: 650px;
-    margin: auto;
-    color: #d5d0bf;
-    font-family: 'Cormorant Garamond', serif;
-    font-size: 23px;
-    line-height: 1.5;
-}
+        .hero h1 {
+            font-family: 'IM Fell English', serif;
+            font-size: clamp(43px, 7vw, 76px);
+            font-weight: 400;
+            line-height: 1.1;
+            color: var(--gold-light);
+            margin-bottom: 24px;
+        }
 
-.hero-line {
-    width: 90px;
-    height: 1px;
-    background: var(--gold);
-    margin: 30px auto;
-}
+        .hero p {
+            max-width: 650px;
+            margin: auto;
+            color: #d5d0bf;
+            font-family: 'Cormorant Garamond', serif;
+            font-size: 23px;
+            line-height: 1.5;
+        }
 
-/* MAIN CONTENT */
+        .hero-line {
+            width: 90px;
+            height: 1px;
+            background: var(--gold);
+            margin: 30px auto;
+        }
 
-main {
-    max-width: 1200px;
-    margin: auto;
-    padding: 75px 30px 90px;
-}
+        /* MAIN CONTENT */
 
-.section-heading {
-    text-align: center;
-    margin-bottom: 48px;
-}
+        main {
+            max-width: 1200px;
+            margin: auto;
+            padding: 75px 30px 90px;
+        }
 
-.section-heading span {
-    display: block;
-    color: #8b7854;
-    text-transform: uppercase;
-    letter-spacing: 4px;
-    font-size: 10px;
-    margin-bottom: 10px;
-}
+        .section-heading {
+            text-align: center;
+            margin-bottom: 48px;
+        }
 
-.section-heading h2 {
-    font-family: 'IM Fell English', serif;
-    font-size: 43px;
-    font-weight: 400;
-    color: var(--forest);
-}
+        .section-heading span {
+            display: block;
+            color: #8b7854;
+            text-transform: uppercase;
+            letter-spacing: 4px;
+            font-size: 10px;
+            margin-bottom: 10px;
+        }
 
-.section-heading p {
-    font-family: 'Cormorant Garamond', serif;
-    font-size: 20px;
-    color: #777260;
-    margin-top: 8px;
-}
+        .section-heading h2 {
+            font-family: 'IM Fell English', serif;
+            font-size: 43px;
+            font-weight: 400;
+            color: var(--forest);
+        }
 
-/* CATEGORY GRID */
+        .section-heading p {
+            font-family: 'Cormorant Garamond', serif;
+            font-size: 20px;
+            color: #777260;
+            margin-top: 8px;
+        }
 
-.categories {
-    display: grid;
-    grid-template-columns: repeat(2, 1fr);
-    gap: 25px;
-}
+        /* CATEGORY GRID */
 
-.category-card {
-    display: block;
-    position: relative;
-    text-decoration: none;
-    color: var(--ink);
-    background: rgba(255,255,255,0.24);
-    border: 1px solid #c8b994;
-    padding: 35px 35px 32px;
-    min-height: 235px;
-    transition: 0.3s ease;
-}
+        .categories {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 25px;
+        }
 
-.category-card:hover {
-    background: #f5eddd;
-    border-color: var(--gold);
-    transform: translateY(-4px);
-    box-shadow: 0 12px 25px rgba(37,43,32,0.08);
-}
+        .category-card {
+            display: block;
+            position: relative;
+            text-decoration: none;
+            color: var(--ink);
+            background: rgba(255,255,255,0.24);
+            border: 1px solid #c8b994;
+            padding: 35px 35px 32px;
+            min-height: 235px;
+            transition: 0.3s ease;
+        }
 
-.card-number {
-    color: #a38a5b;
-    font-family: 'IM Fell English', serif;
-    font-size: 15px;
-    letter-spacing: 2px;
-}
+        .category-card:hover {
+            background: #f5eddd;
+            border-color: var(--gold);
+            transform: translateY(-4px);
+            box-shadow: 0 12px 25px rgba(37,43,32,0.08);
+        }
 
-.card-icon {
-    float: right;
-    color: #8a7956;
-    font-size: 29px;
-    font-family: 'Cormorant Garamond', serif;
-}
+        .card-number {
+            color: #a38a5b;
+            font-family: 'IM Fell English', serif;
+            font-size: 15px;
+            letter-spacing: 2px;
+        }
 
-.category-card h3 {
-    font-family: 'IM Fell English', serif;
-    font-size: 32px;
-    font-weight: 400;
-    color: var(--forest);
-    margin: 20px 0 8px;
-}
+        .card-icon {
+            float: right;
+            color: #8a7956;
+            font-size: 29px;
+            font-family: 'Cormorant Garamond', serif;
+        }
 
-.category-card p {
-    color: #777260;
-    font-size: 12px;
-    max-width: 400px;
-    line-height: 1.8;
-}
+        .category-card h3 {
+            font-family: 'IM Fell English', serif;
+            font-size: 32px;
+            font-weight: 400;
+            color: var(--forest);
+            margin: 20px 0 8px;
+        }
 
-.card-link {
-    display: inline-block;
-    margin-top: 20px;
-    color: #8c7043;
-    text-transform: uppercase;
-    letter-spacing: 2px;
-    font-size: 9px;
-}
+        .category-card p {
+            color: #777260;
+            font-size: 12px;
+            max-width: 400px;
+            line-height: 1.8;
+        }
 
-.card-link::after {
-    content: " →";
-}
+        .card-link {
+            display: inline-block;
+            margin-top: 20px;
+            color: #8c7043;
+            text-transform: uppercase;
+            letter-spacing: 2px;
+            font-size: 9px;
+        }
 
-/* QUOTE */
+        .card-link::after {
+            content: " →";
+        }
 
-.quote {
-    margin-top: 80px;
-    padding: 45px 25px;
-    text-align: center;
-    border-top: 1px solid #c8b994;
-    border-bottom: 1px solid #c8b994;
-}
+        /* QUOTE */
 
-.quote p {
-    max-width: 700px;
-    margin: auto;
-    font-family: 'IM Fell English', serif;
-    font-style: italic;
-    font-size: 27px;
-    color: var(--forest);
-}
+        .quote {
+            margin-top: 80px;
+            padding: 45px 25px;
+            text-align: center;
+            border-top: 1px solid #c8b994;
+            border-bottom: 1px solid #c8b994;
+        }
 
-.quote span {
-    display: block;
-    margin-top: 15px;
-    color: #927b51;
-    text-transform: uppercase;
-    letter-spacing: 3px;
-    font-size: 9px;
-}
+        .quote p {
+            max-width: 700px;
+            margin: auto;
+            font-family: 'IM Fell English', serif;
+            font-style: italic;
+            font-size: 27px;
+            color: var(--forest);
+        }
 
-/* ABOUT */
+        .quote span {
+            display: block;
+            margin-top: 15px;
+            color: #927b51;
+            text-transform: uppercase;
+            letter-spacing: 3px;
+            font-size: 9px;
+        }
 
-.about {
-    max-width: 800px;
-    margin: 75px auto 0;
-    text-align: center;
-}
+        /* ABOUT */
 
-.about h2 {
-    font-family: 'IM Fell English', serif;
-    font-weight: 400;
-    color: var(--forest);
-    font-size: 35px;
-    margin-bottom: 15px;
-}
+        .about {
+            max-width: 800px;
+            margin: 75px auto 0;
+            text-align: center;
+        }
 
-.about p {
-    color: #777260;
-    font-size: 12px;
-    line-height: 2;
-}
+        .about h2 {
+            font-family: 'IM Fell English', serif;
+            font-weight: 400;
+            color: var(--forest);
+            font-size: 35px;
+            margin-bottom: 15px;
+        }
 
-/* FOOTER */
+        .about p {
+            color: #777260;
+            font-size: 12px;
+            line-height: 2;
+        }
 
-footer {
-    background: var(--forest-dark);
-    color: #b9b29f;
-    text-align: center;
-    padding: 35px 20px;
-    border-top: 3px solid var(--gold);
-}
+        /* FOOTER */
 
-footer h3 {
-    color: var(--gold-light);
-    font-family: 'IM Fell English', serif;
-    font-size: 25px;
-    font-weight: 400;
-    margin-bottom: 8px;
-}
+        footer {
+            background: var(--forest-dark);
+            color: #b9b29f;
+            text-align: center;
+            padding: 35px 20px;
+            border-top: 3px solid var(--gold);
+        }
 
-footer p {
-    font-size: 10px;
-    letter-spacing: 1px;
-}
+        footer h3 {
+            color: var(--gold-light);
+            font-family: 'IM Fell English', serif;
+            font-size: 25px;
+            font-weight: 400;
+            margin-bottom: 8px;
+        }
 
-/* RESPONSIVE */
+        footer p {
+            font-size: 10px;
+            letter-spacing: 1px;
+        }
 
-@media (max-width: 700px) {
-    .header-inner {
-        flex-direction: column;
-        text-align: center;
-    }
+        /* RESPONSIVE */
 
-    .hero {
-        padding: 75px 20px;
-    }
+        @media (max-width: 700px) {
+            .header-inner {
+                flex-direction: column;
+                text-align: center;
+            }
 
-    .hero::before,
-    .hero::after {
-        display: none;
-    }
+            .hero {
+                padding: 75px 20px;
+            }
 
-    main {
-        padding: 55px 18px;
-    }
+            .hero::before,
+            .hero::after {
+                display: none;
+            }
 
-    .categories {
-        grid-template-columns: 1fr;
-    }
+            main {
+                padding: 55px 18px;
+            }
 
-    .category-card {
-        min-height: auto;
-        padding: 28px;
-    }
+            .categories {
+                grid-template-columns: 1fr;
+            }
 
-    .section-heading h2 {
-        font-size: 36px;
-    }
-}
-</style>
+            .category-card {
+                min-height: auto;
+                padding: 28px;
+            }
+
+            .section-heading h2 {
+                font-size: 36px;
+            }
+        }
+    </style>
 </head>
 
 <body>
 <div class="page">
 
-<header>
-    <div class="header-inner">
-        <div class="logo">The Apothecary Encyclopaedia</div>
-        <div class="header-label">A study of plants, medicine & history</div>
-    </div>
-</header>
+    <header>
+        <div class="header-inner">
+            <a class="logo" href="/The%20apothecary%20archive/index.html">
+                The Apothecary Encyclopaedia
+            </a>
 
-<section class="hero">
-    <div class="eyebrow">Knowledge • Nature • Discovery</div>
-
-    <h1>The Apothecary<br>Encyclopaedia</h1>
-
-    <div class="hero-line"></div>
-
-    <p>
-        An ever-growing collection of knowledge about the natural world,
-        medicinal plants, historical remedies and the science behind them.
-    </p>
-</section>
-
-<main>
-
-    <div class="section-heading">
-        <span>Explore the collection</span>
-        <h2>Fields of Study</h2>
-        <p>Choose a subject to begin your research.</p>
-    </div>
-
-    <section class="categories">
-
-        <!-- CATEGORY 01 -->
-        <a class="category-card" href="categories/botany.html">
-            <div class="card-number">VOLUME I · 01</div>
-            <div class="card-icon">❧</div>
-            <h3>Botany</h3>
-            <p>
-                The study of plants: their structure, growth, classification,
-                properties and role in the natural world.
-            </p>
-            <span class="card-link">Explore botany</span>
-        </a>
-
-        <!-- CATEGORY 02 -->
-        <a class="category-card" href="categories/pharmacology.html">
-            <div class="card-number">VOLUME II · 02</div>
-            <div class="card-icon">⚗</div>
-            <h3>Pharmacology</h3>
-            <p>
-                The science of medicinal substances, their effects,
-                interactions and uses in medicine.
-            </p>
-            <span class="card-link">Explore pharmacology</span>
-        </a>
-
-        <!-- CATEGORY 03 -->
-        <a class="category-card" href="categories/toxicology.html">
-            <div class="card-number">VOLUME III · 03</div>
-            <div class="card-icon">✧</div>
-            <h3>Toxicology</h3>
-            <p>
-                The study of harmful substances, toxicity, exposure,
-                and the principles of chemical safety.
-            </p>
-            <span class="card-link">Explore toxicology</span>
-        </a>
-
-        <!-- CATEGORY 04 -->
-        <a class="category-card" href="categories/history.html">
-            <div class="card-number">VOLUME IV · 04</div>
-            <div class="card-icon">⧗</div>
-            <h3>History of Medicine</h3>
-            <p>
-                Discover how people understood illness, plants and healing
-                across different cultures and historical periods.
-            </p>
-            <span class="card-link">Explore history</span>
-        </a>
-
-        <!-- CATEGORY 05 -->
-        <a class="category-card" href="categories/preparations.html">
-            <div class="card-number">VOLUME V · 05</div>
-            <div class="card-icon">❋</div>
-            <h3>Herbal Preparations</h3>
-            <p>
-                Learn about traditional preparations, their history,
-                ingredients, methods and scientific limitations.
-            </p>
-            <span class="card-link">Explore preparations</span>
-        </a>
-
-        <!-- CATEGORY 06 -->
-        <a class="category-card" href="categories/health.html">
-            <div class="card-number">VOLUME V · 06
+            <div class="header-label">
+                A study of plants, medicine & history
             </div>
-            <div class="card-icon">✙</div>
-            <h3>Practical health knowledge
-            </h3>
+        </div>
+    </header>
+
+    <section class="hero">
+        <div class="eyebrow">Knowledge • Nature • Discovery</div>
+
+        <h1>The Apothecary<br>Encyclopaedia</h1>
+
+        <div class="hero-line"></div>
+
+        <p>
+            An ever-growing collection of knowledge about the natural world,
+            medicinal plants, historical remedies and the science behind them.
+        </p>
+    </section>
+
+    <main>
+
+        <div class="section-heading">
+            <span>Explore the collection</span>
+            <h2>Fields of Study</h2>
+            <p>Choose a subject to begin your research.</p>
+        </div>
+
+        <section class="categories">
+
+            <!-- CATEGORY 01 -->
+            <a class="category-card"
+               href="/The%20apothecary%20archive/categories/botany.html">
+
+                <div class="card-number">VOLUME I · 01</div>
+                <div class="card-icon">❧</div>
+
+                <h3>Botany</h3>
+
+                <p>
+                    The study of plants: their structure, growth, classification,
+                    properties and role in the natural world.
+                </p>
+
+                <span class="card-link">Explore botany</span>
+            </a>
+
+            <!-- CATEGORY 02 -->
+            <a class="category-card"
+               href="/The%20apothecary%20archive/categories/pharmacology.html">
+
+                <div class="card-number">VOLUME II · 02</div>
+                <div class="card-icon">⚗</div>
+
+                <h3>Pharmacology</h3>
+
+                <p>
+                    The science of medicinal substances, their effects,
+                    interactions and uses in medicine.
+                </p>
+
+                <span class="card-link">Explore pharmacology</span>
+            </a>
+
+            <!-- CATEGORY 03 -->
+            <a class="category-card"
+               href="/The%20apothecary%20archive/categories/toxicology.html">
+
+                <div class="card-number">VOLUME III · 03</div>
+                <div class="card-icon">✧</div>
+
+                <h3>Toxicology</h3>
+
+                <p>
+                    The study of harmful substances, toxicity, exposure,
+                    and the principles of chemical safety.
+                </p>
+
+                <span class="card-link">Explore toxicology</span>
+            </a>
+
+            <!-- CATEGORY 04 -->
+            <a class="category-card"
+               href="/The%20apothecary%20archive/categories/history.html">
+
+                <div class="card-number">VOLUME IV · 04</div>
+                <div class="card-icon">⧗</div>
+
+                <h3>History of Medicine</h3>
+
+                <p>
+                    Discover how people understood illness, plants and healing
+                    across different cultures and historical periods.
+                </p>
+
+                <span class="card-link">Explore history</span>
+            </a>
+
+            <!-- CATEGORY 05 -->
+            <a class="category-card"
+               href="/The%20apothecary%20archive/categories/preparations.html">
+
+                <div class="card-number">VOLUME V · 05</div>
+                <div class="card-icon">❋</div>
+
+                <h3>Herbal Preparations</h3>
+
+                <p>
+                    Learn about traditional preparations, their history,
+                    ingredients, methods and scientific limitations.
+                </p>
+
+                <span class="card-link">Explore preparations</span>
+            </a>
+
+            <!-- CATEGORY 06 -->
+            <a class="category-card"
+               href="/The%20apothecary%20archive/categories/health.html">
+
+                <div class="card-number">VOLUME VI · 06</div>
+                <div class="card-icon">✙</div>
+
+                <h3>Practical Health Knowledge</h3>
+
+                <p>
+                    Learn about the human body, everyday health,
+                    common illnesses, medicines, basic first aid, and healthcare.
+                </p>
+
+                <span class="card-link">Explore health knowledge</span>
+            </a>
+
+        </section>
+
+        <section class="quote">
             <p>
-                Learn about the human body, everyday health,
-                common illnesses, medicines, basic first aid, and healthcare.
+                "The art of healing begins with the art of understanding nature."
             </p>
-            <span class="card-link">Explore health knowledge</span>
-        </a>
 
-    </section>
+            <span>A principle of the apothecary</span>
+        </section>
 
-    <section class="quote">
-        <p>
-            "The art of healing begins with the art of understanding nature."
-        </p>
-        <span>A principle of the apothecary</span>
-    </section>
+        <section class="about">
+            <h2>About This Encyclopaedia</h2>
 
-    <section class="about">
-        <h2>About This Encyclopaedia</h2>
-        <p>
-            This is a personal educational project dedicated to the study
-            of botany, pharmacology, toxicology and the history of medicine.
-            Each subject is organised into individual topics and articles,
-            gradually forming a personal encyclopaedia of knowledge.
-            Information about medicinal substances is studied for educational
-            purposes, with an emphasis on scientific evidence and safety.
-        </p>
-    </section>
+            <p>
+                This is a personal educational project dedicated to the study
+                of botany, pharmacology, toxicology and the history of medicine.
+                Each subject is organised into individual topics and articles,
+                gradually forming a personal encyclopaedia of knowledge.
+                Information about medicinal substances is studied for educational
+                purposes, with an emphasis on scientific evidence and safety.
+            </p>
+        </section>
 
-</main>
+    </main>
 
-<footer>
-    <h3>The Apothecary Encyclopaedia</h3>
-    <p>A PERSONAL STUDY PROJECT · ESTABLISHED 2026</p>
-</footer>
+    <footer>
+        <h3>The Apothecary Encyclopaedia</h3>
+        <p>A PERSONAL STUDY PROJECT · ESTABLISHED 2026</p>
+    </footer>
 
 </div>
 </body>
