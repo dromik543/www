@@ -1,598 +1,600 @@
-
 <!DOCTYPE html>
 <html lang="en">
+
 <head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Botany | The Apothecary Encyclopaedia</title>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Botany | The Apothecary Encyclopaedia</title>
 
-<style>
-@import url('https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;500;600;700&family=IM+Fell+English:ital@0;1&family=Libre+Baskerville:wght@400;700&display=swap');
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;500;600;700&family=IM+Fell+English:ital@0;1&family=Libre+Baskerville:wght@400;700&display=swap');
 
-:root {
-    --forest: #172a22;
-    --forest-light: #233b30;
-    --forest-dark: #101e18;
-    --gold: #c4a46a;
-    --gold-light: #dfc99d;
-    --paper: #eee5d2;
-    --paper-dark: #d9cdb5;
-    --ink: #292b23;
-    --muted: #777260;
-}
+        :root {
+            --forest: #172a22;
+            --forest-light: #233b30;
+            --forest-dark: #101e18;
+            --gold: #c4a46a;
+            --gold-light: #dfc99d;
+            --paper: #eee5d2;
+            --paper-dark: #d9cdb5;
+            --ink: #292b23;
+            --muted: #777260;
+        }
 
-* {
-    margin: 0;
-    padding: 0;
-    box-sizing: border-box;
-}
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
 
-html {
-    scroll-behavior: smooth;
-}
+        html {
+            scroll-behavior: smooth;
+        }
 
-body {
-    background: var(--paper);
-    color: var(--ink);
-    font-family: 'Libre Baskerville', serif;
-    line-height: 1.7;
-}
+        body {
+            background: var(--paper);
+            color: var(--ink);
+            font-family: 'Libre Baskerville', serif;
+            line-height: 1.7;
+        }
 
-.page {
-    min-height: 100vh;
-    background:
-        radial-gradient(ellipse at top, rgba(196,164,106,0.12), transparent 55%),
-        var(--paper);
-}
+        .page {
+            min-height: 100vh;
+            background:
+                radial-gradient(ellipse at top, rgba(196, 164, 106, 0.12), transparent 55%),
+                var(--paper);
+        }
 
-/* HEADER */
+        /* HEADER */
 
-header {
-    background: var(--forest);
-    color: var(--paper);
-    border-bottom: 3px solid var(--gold);
-    padding: 22px 8%;
-}
+        header {
+            background: var(--forest);
+            color: var(--paper);
+            border-bottom: 3px solid var(--gold);
+            padding: 22px 8%;
+        }
 
-.header-inner {
-    max-width: 1250px;
-    margin: auto;
-    display: flex;
-    justify-content: space-between;
-    align-items: center;
-    gap: 20px;
-}
+        .header-inner {
+            max-width: 1250px;
+            margin: auto;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            gap: 20px;
+        }
 
-.logo {
-    color: var(--gold-light);
-    font-family: 'IM Fell English', serif;
-    font-size: 23px;
-    letter-spacing: 1px;
-    text-decoration: none;
-}
+        .logo {
+            color: var(--gold-light);
+            font-family: 'IM Fell English', serif;
+            font-size: 23px;
+            letter-spacing: 1px;
+            text-decoration: none;
+        }
 
-.header-label {
-    color: #b7b6a4;
-    font-size: 10px;
-    letter-spacing: 3px;
-    text-transform: uppercase;
-}
+        .header-label {
+            color: #b7b6a4;
+            font-size: 10px;
+            letter-spacing: 3px;
+            text-transform: uppercase;
+        }
 
-/* NAVIGATION */
+        /* NAVIGATION */
 
-.navigation {
-    background: var(--forest-light);
-    border-bottom: 1px solid rgba(196,164,106,0.35);
-    padding: 12px 8%;
-}
+        .navigation {
+            background: var(--forest-light);
+            border-bottom: 1px solid rgba(196, 164, 106, 0.35);
+            padding: 12px 8%;
+        }
 
-.navigation-inner {
-    max-width: 1250px;
-    margin: auto;
-    display: flex;
-    gap: 25px;
-    flex-wrap: wrap;
-}
+        .navigation-inner {
+            max-width: 1250px;
+            margin: auto;
+            display: flex;
+            gap: 25px;
+            flex-wrap: wrap;
+        }
 
-.navigation a {
-    color: var(--gold-light);
-    text-decoration: none;
-    text-transform: uppercase;
-    letter-spacing: 2px;
-    font-size: 9px;
-    transition: color 0.2s;
-}
+        .navigation a {
+            color: var(--gold-light);
+            text-decoration: none;
+            text-transform: uppercase;
+            letter-spacing: 2px;
+            font-size: 9px;
+            transition: color 0.2s;
+        }
 
-.navigation a:hover {
-    color: white;
-}
+        .navigation a:hover {
+            color: white;
+        }
 
-/* HERO */
+        /* HERO */
 
-.hero {
-    background:
-        linear-gradient(rgba(16,30,24,0.91), rgba(16,30,24,0.96)),
-        var(--forest);
-    color: var(--paper);
-    text-align: center;
-    padding: 75px 20px 80px;
-    border-bottom: 1px solid var(--gold);
-}
+        .hero {
+            background:
+                linear-gradient(rgba(16, 30, 24, 0.91), rgba(16, 30, 24, 0.96)),
+                var(--forest);
+            color: var(--paper);
+            text-align: center;
+            padding: 75px 20px 80px;
+            border-bottom: 1px solid var(--gold);
+        }
 
-.eyebrow {
-    color: var(--gold);
-    text-transform: uppercase;
-    letter-spacing: 5px;
-    font-size: 10px;
-    margin-bottom: 18px;
-}
+        .eyebrow {
+            color: var(--gold);
+            text-transform: uppercase;
+            letter-spacing: 5px;
+            font-size: 10px;
+            margin-bottom: 18px;
+        }
 
-.hero h1 {
-    font-family: 'IM Fell English', serif;
-    font-size: clamp(48px, 7vw, 72px);
-    font-weight: 400;
-    color: var(--gold-light);
-    line-height: 1.1;
-}
+        .hero h1 {
+            font-family: 'IM Fell English', serif;
+            font-size: clamp(48px, 7vw, 72px);
+            font-weight: 400;
+            color: var(--gold-light);
+            line-height: 1.1;
+        }
 
-.hero-line {
-    width: 85px;
-    height: 1px;
-    background: var(--gold);
-    margin: 25px auto;
-}
+        .hero-line {
+            width: 85px;
+            height: 1px;
+            background: var(--gold);
+            margin: 25px auto;
+        }
 
-.hero p {
-    max-width: 650px;
-    margin: auto;
-    color: #d5d0bf;
-    font-family: 'Cormorant Garamond', serif;
-    font-size: 22px;
-}
+        .hero p {
+            max-width: 650px;
+            margin: auto;
+            color: #d5d0bf;
+            font-family: 'Cormorant Garamond', serif;
+            font-size: 22px;
+        }
 
-/* MAIN */
+        /* MAIN */
 
-main {
-    max-width: 1150px;
-    margin: auto;
-    padding: 65px 30px 90px;
-}
+        main {
+            max-width: 1150px;
+            margin: auto;
+            padding: 65px 30px 90px;
+        }
 
-.introduction {
-    max-width: 800px;
-    margin: 0 auto 65px;
-    text-align: center;
-}
+        .introduction {
+            max-width: 800px;
+            margin: 0 auto 65px;
+            text-align: center;
+        }
 
-.introduction h2 {
-    font-family: 'IM Fell English', serif;
-    font-size: 36px;
-    font-weight: 400;
-    color: var(--forest);
-    margin-bottom: 15px;
-}
+        .introduction h2 {
+            font-family: 'IM Fell English', serif;
+            font-size: 36px;
+            font-weight: 400;
+            color: var(--forest);
+            margin-bottom: 15px;
+        }
 
-.introduction p {
-    color: var(--muted);
-    font-size: 12px;
-    line-height: 2;
-}
+        .introduction p {
+            color: var(--muted);
+            font-size: 12px;
+            line-height: 2;
+        }
 
-/* SECTION HEADINGS */
+        /* SECTION HEADINGS */
 
-.section-heading {
-    display: flex;
-    align-items: center;
-    gap: 18px;
-    margin: 45px 0 22px;
-    padding-bottom: 12px;
-    border-bottom: 1px solid #c8b994;
-}
+        .section-heading {
+            display: flex;
+            align-items: center;
+            gap: 18px;
+            margin: 45px 0 22px;
+            padding-bottom: 12px;
+            border-bottom: 1px solid #c8b994;
+        }
 
-.section-number {
-    color: #a38a5b;
-    font-family: 'IM Fell English', serif;
-    font-size: 19px;
-}
+        .section-number {
+            color: #a38a5b;
+            font-family: 'IM Fell English', serif;
+            font-size: 19px;
+        }
 
-.section-heading h2 {
-    color: var(--forest);
-    font-family: 'IM Fell English', serif;
-    font-size: 29px;
-    font-weight: 400;
-}
+        .section-heading h2 {
+            color: var(--forest);
+            font-family: 'IM Fell English', serif;
+            font-size: 29px;
+            font-weight: 400;
+        }
 
-/* TOPIC LIST */
+        /* TOPIC LIST */
 
-.topic-list {
-    display: grid;
-    grid-template-columns: repeat(2, 1fr);
-    gap: 15px;
-}
+        .topic-list {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 15px;
+        }
 
-.topic {
-    display: flex;
-    align-items: flex-start;
-    gap: 18px;
-    padding: 22px 24px;
-    border: 1px solid #c8b994;
-    background: rgba(255,255,255,0.22);
-    text-decoration: none;
-    color: var(--ink);
-    transition: 0.25s ease;
-}
+        .topic {
+            display: flex;
+            align-items: flex-start;
+            gap: 18px;
+            padding: 22px 24px;
+            border: 1px solid #c8b994;
+            background: rgba(255, 255, 255, 0.22);
+            text-decoration: none;
+            color: var(--ink);
+            transition: 0.25s ease;
+        }
 
-.topic:hover {
-    background: #f5eddd;
-    border-color: var(--gold);
-    transform: translateY(-3px);
-    box-shadow: 0 8px 18px rgba(37,43,32,0.06);
-}
+        .topic:hover {
+            background: #f5eddd;
+            border-color: var(--gold);
+            transform: translateY(-3px);
+            box-shadow: 0 8px 18px rgba(37, 43, 32, 0.06);
+        }
 
-.topic-number {
-    color: #a38a5b;
-    font-family: 'IM Fell English', serif;
-    font-size: 19px;
-    min-width: 28px;
-}
+        .topic-number {
+            color: #a38a5b;
+            font-family: 'IM Fell English', serif;
+            font-size: 19px;
+            min-width: 28px;
+        }
 
-.topic-content h3 {
-    font-family: 'IM Fell English', serif;
-    color: var(--forest);
-    font-size: 23px;
-    font-weight: 400;
-    margin-bottom: 4px;
-}
+        .topic-content h3 {
+            font-family: 'IM Fell English', serif;
+            color: var(--forest);
+            font-size: 23px;
+            font-weight: 400;
+            margin-bottom: 4px;
+        }
 
-.topic-content p {
-    color: var(--muted);
-    font-size: 10px;
-    line-height: 1.8;
-}
+        .topic-content p {
+            color: var(--muted);
+            font-size: 10px;
+            line-height: 1.8;
+        }
 
-.topic-status {
-    display: inline-block;
-    margin-top: 9px;
-    color: #927b51;
-    text-transform: uppercase;
-    font-size: 8px;
-    letter-spacing: 2px;
-}
+        .topic-status {
+            display: inline-block;
+            margin-top: 9px;
+            color: #927b51;
+            text-transform: uppercase;
+            font-size: 8px;
+            letter-spacing: 2px;
+        }
 
-.topic-status::after {
-    content: " →";
-}
+        .topic-status::after {
+            content: " →";
+        }
 
-/* FUTURE TOPICS */
+        /* FUTURE TOPICS */
 
-.upcoming {
-    padding: 22px 25px;
-    border: 1px dashed #b9a77f;
-    background: rgba(255,255,255,0.12);
-    color: var(--muted);
-    font-family: 'Cormorant Garamond', serif;
-    font-size: 19px;
-    text-align: center;
-    margin-top: 20px;
-}
+        .upcoming {
+            padding: 22px 25px;
+            border: 1px dashed #b9a77f;
+            background: rgba(255, 255, 255, 0.12);
+            color: var(--muted);
+            font-family: 'Cormorant Garamond', serif;
+            font-size: 19px;
+            text-align: center;
+            margin-top: 20px;
+        }
 
-/* FOOTER */
+        /* FOOTER */
 
-footer {
-    background: var(--forest-dark);
-    color: #b9b29f;
-    text-align: center;
-    padding: 35px 20px;
-    border-top: 3px solid var(--gold);
-}
+        footer {
+            background: var(--forest-dark);
+            color: #b9b29f;
+            text-align: center;
+            padding: 35px 20px;
+            border-top: 3px solid var(--gold);
+        }
 
-footer h3 {
-    color: var(--gold-light);
-    font-family: 'IM Fell English', serif;
-    font-size: 25px;
-    font-weight: 400;
-    margin-bottom: 8px;
-}
+        footer h3 {
+            color: var(--gold-light);
+            font-family: 'IM Fell English', serif;
+            font-size: 25px;
+            font-weight: 400;
+            margin-bottom: 8px;
+        }
 
-footer p {
-    font-size: 10px;
-    letter-spacing: 1px;
-}
+        footer p {
+            font-size: 10px;
+            letter-spacing: 1px;
+        }
 
-/* RESPONSIVE */
+        /* RESPONSIVE */
 
-@media (max-width: 700px) {
-    .header-inner {
-        flex-direction: column;
-        text-align: center;
-    }
+        @media (max-width: 700px) {
+            .header-inner {
+                flex-direction: column;
+                text-align: center;
+            }
 
-    .navigation-inner {
-        justify-content: center;
-    }
+            .navigation-inner {
+                justify-content: center;
+            }
 
-    .hero {
-        padding: 60px 20px;
-    }
+            .hero {
+                padding: 60px 20px;
+            }
 
-    main {
-        padding: 45px 18px 65px;
-    }
+            main {
+                padding: 45px 18px 65px;
+            }
 
-    .topic-list {
-        grid-template-columns: 1fr;
-    }
+            .topic-list {
+                grid-template-columns: 1fr;
+            }
 
-    .section-heading h2 {
-        font-size: 25px;
-    }
-}
-</style>
+            .section-heading h2 {
+                font-size: 25px;
+            }
+        }
+    </style>
 </head>
 
 <body>
-<div class="page">
+    <div class="page">
 
-<header>
-    <div class="header-inner">
-        <a class="logo" href="../index.html">
-            The Apothecary Encyclopaedia
-        </a>
-        <div class="header-label">
-            A study of plants, medicine & history
-        </div>
+        <header>
+            <div class="header-inner">
+                <a class="logo" href="../index.html">
+                    The Apothecary Encyclopaedia
+                </a>
+                <div class="header-label">
+                    A study of plants, medicine & history
+                </div>
+            </div>
+        </header>
+
+        <nav class="navigation">
+            <div class="navigation-inner">
+                <a href="../index.html">← Main library</a>
+                <a href="botany.html">Botany</a>
+            </div>
+        </nav>
+
+        <section class="hero">
+            <div class="eyebrow">Volume I · The Natural World</div>
+
+            <h1>Botany</h1>
+
+            <div class="hero-line"></div>
+
+            <p>
+                The study of plants, from their smallest structures
+                to their place in the natural world.
+            </p>
+        </section>
+
+        <main>
+
+            <section class="introduction">
+                <h2>About Botany</h2>
+
+                <p>
+                    Botany is the scientific study of plants. It explores
+                    their structure, growth, reproduction, classification
+                    and interactions with the environment.
+
+                    For an apothecary, botanical knowledge is especially
+                    important because medicinal plants contain many
+                    different chemical compounds. Understanding plants
+                    is the first step towards understanding their properties.
+                </p>
+            </section>
+
+            <!-- CHAPTER 01 -->
+
+            <div class="section-heading">
+                <span class="section-number">I.</span>
+                <h2>Foundations of Botany</h2>
+            </div>
+
+            <div class="topic-list">
+
+                <a href="../articles/botany/introduction.html">
+                    Introduction to Botany
+                </a>
+                <div class="topic-content">
+                    <h3>What Is Botany?</h3>
+                    <p>
+                        The definition, history and main branches
+                        of botanical science.
+                    </p>
+                    <span class="topic-status">Open article</span>
+                </div>
+                </a>
+
+                <div class="topic">
+                    <span class="topic-number">02</span>
+                    <div class="topic-content">
+                        <h3>Plant Characteristics</h3>
+                        <p>
+                            The fundamental features that distinguish
+                            plants from other organisms.
+                        </p>
+                        <span class="topic-status">Coming soon</span>
+                    </div>
+                </div>
+
+                <div class="topic">
+                    <span class="topic-number">03</span>
+                    <div class="topic-content">
+                        <h3>Plant Classification</h3>
+                        <p>
+                            How plants are grouped, named and organised
+                            into scientific categories.
+                        </p>
+                        <span class="topic-status">Coming soon</span>
+                    </div>
+                </div>
+
+                <div class="topic">
+                    <span class="topic-number">04</span>
+                    <div class="topic-content">
+                        <h3>Plant Diversity</h3>
+                        <p>
+                            An introduction to the variety of plant
+                            groups found on Earth.
+                        </p>
+                        <span class="topic-status">Coming soon</span>
+                    </div>
+                </div>
+
+            </div>
+
+            <!-- CHAPTER 02 -->
+
+            <div class="section-heading">
+                <span class="section-number">II.</span>
+                <h2>Plant Anatomy</h2>
+            </div>
+
+            <div class="topic-list">
+
+                <div class="topic">
+                    <span class="topic-number">05</span>
+                    <div class="topic-content">
+                        <h3>Plant Cells</h3>
+                        <p>
+                            The basic structural and functional units
+                            of plant life.
+                        </p>
+                        <span class="topic-status">Coming soon</span>
+                    </div>
+                </div>
+
+                <div class="topic">
+                    <span class="topic-number">06</span>
+                    <div class="topic-content">
+                        <h3>Roots</h3>
+                        <p>
+                            Root structure, functions and different
+                            types of root systems.
+                        </p>
+                        <span class="topic-status">Coming soon</span>
+                    </div>
+                </div>
+
+                <div class="topic">
+                    <span class="topic-number">07</span>
+                    <div class="topic-content">
+                        <h3>Stems</h3>
+                        <p>
+                            The structure and functions of stems,
+                            including transport and support.
+                        </p>
+                        <span class="topic-status">Coming soon</span>
+                    </div>
+                </div>
+
+                <div class="topic">
+                    <span class="topic-number">08</span>
+                    <div class="topic-content">
+                        <h3>Leaves</h3>
+                        <p>
+                            Leaf anatomy, structure and their role
+                            in photosynthesis.
+                        </p>
+                        <span class="topic-status">Coming soon</span>
+                    </div>
+                </div>
+
+                <div class="topic">
+                    <span class="topic-number">09</span>
+                    <div class="topic-content">
+                        <h3>Flowers</h3>
+                        <p>
+                            Flower structures and their role
+                            in plant reproduction.
+                        </p>
+                        <span class="topic-status">Coming soon</span>
+                    </div>
+                </div>
+
+                <div class="topic">
+                    <span class="topic-number">10</span>
+                    <div class="topic-content">
+                        <h3>Fruits and Seeds</h3>
+                        <p>
+                            How fruits and seeds develop
+                            and contribute to plant reproduction.
+                        </p>
+                        <span class="topic-status">Coming soon</span>
+                    </div>
+                </div>
+
+            </div>
+
+            <!-- CHAPTER 03 -->
+
+            <div class="section-heading">
+                <span class="section-number">III.</span>
+                <h2>Plant Physiology</h2>
+            </div>
+
+            <div class="topic-list">
+
+                <div class="topic">
+                    <span class="topic-number">11</span>
+                    <div class="topic-content">
+                        <h3>Photosynthesis</h3>
+                        <p>
+                            How plants use light energy to produce
+                            organic substances.
+                        </p>
+                        <span class="topic-status">Coming soon</span>
+                    </div>
+                </div>
+
+                <div class="topic">
+                    <span class="topic-number">12</span>
+                    <div class="topic-content">
+                        <h3>Plant Respiration</h3>
+                        <p>
+                            How plant cells release energy
+                            from organic molecules.
+                        </p>
+                        <span class="topic-status">Coming soon</span>
+                    </div>
+                </div>
+
+                <div class="topic">
+                    <span class="topic-number">13</span>
+                    <div class="topic-content">
+                        <h3>Water and Mineral Transport</h3>
+                        <p>
+                            How water and minerals move
+                            throughout a plant.
+                        </p>
+                        <span class="topic-status">Coming soon</span>
+                    </div>
+                </div>
+
+                <div class="topic">
+                    <span class="topic-number">14</span>
+                    <div class="topic-content">
+                        <h3>Plant Growth and Development</h3>
+                        <p>
+                            The processes that allow plants
+                            to grow and change throughout life.
+                        </p>
+                        <span class="topic-status">Coming soon</span>
+                    </div>
+                </div>
+
+            </div>
+
+            <div class="upcoming">
+                More botanical chapters will be added as the encyclopaedia grows.
+            </div>
+
+        </main>
+
+        <footer>
+            <h3>The Apothecary Encyclopaedia</h3>
+            <p>VOLUME I · BOTANY</p>
+        </footer>
+
     </div>
-</header>
-
-<nav class="navigation">
-    <div class="navigation-inner">
-        <a href="../index.html">← Main library</a>
-        <a href="botany.html">Botany</a>
-    </div>
-</nav>
-
-<section class="hero">
-    <div class="eyebrow">Volume I · The Natural World</div>
-
-    <h1>Botany</h1>
-
-    <div class="hero-line"></div>
-
-    <p>
-        The study of plants, from their smallest structures
-        to their place in the natural world.
-    </p>
-</section>
-
-<main>
-
-    <section class="introduction">
-        <h2>About Botany</h2>
-
-        <p>
-            Botany is the scientific study of plants. It explores
-            their structure, growth, reproduction, classification
-            and interactions with the environment.
-
-            For an apothecary, botanical knowledge is especially
-            important because medicinal plants contain many
-            different chemical compounds. Understanding plants
-            is the first step towards understanding their properties.
-        </p>
-    </section>
-
-    <!-- CHAPTER 01 -->
-
-    <div class="section-heading">
-        <span class="section-number">I.</span>
-        <h2>Foundations of Botany</h2>
-    </div>
-
-    <div class="topic-list">
-
-        <a class="topic" href="../articles/botany/introduction.html">
-            <span class="topic-number">01</span>
-            <div class="topic-content">
-                <h3>What Is Botany?</h3>
-                <p>
-                    The definition, history and main branches
-                    of botanical science.
-                </p>
-                <span class="topic-status">Open article</span>
-            </div>
-        </a>
-
-        <div class="topic">
-            <span class="topic-number">02</span>
-            <div class="topic-content">
-                <h3>Plant Characteristics</h3>
-                <p>
-                    The fundamental features that distinguish
-                    plants from other organisms.
-                </p>
-                <span class="topic-status">Coming soon</span>
-            </div>
-        </div>
-
-        <div class="topic">
-            <span class="topic-number">03</span>
-            <div class="topic-content">
-                <h3>Plant Classification</h3>
-                <p>
-                    How plants are grouped, named and organised
-                    into scientific categories.
-                </p>
-                <span class="topic-status">Coming soon</span>
-            </div>
-        </div>
-
-        <div class="topic">
-            <span class="topic-number">04</span>
-            <div class="topic-content">
-                <h3>Plant Diversity</h3>
-                <p>
-                    An introduction to the variety of plant
-                    groups found on Earth.
-                </p>
-                <span class="topic-status">Coming soon</span>
-            </div>
-        </div>
-
-    </div>
-
-    <!-- CHAPTER 02 -->
-
-    <div class="section-heading">
-        <span class="section-number">II.</span>
-        <h2>Plant Anatomy</h2>
-    </div>
-
-    <div class="topic-list">
-
-        <div class="topic">
-            <span class="topic-number">05</span>
-            <div class="topic-content">
-                <h3>Plant Cells</h3>
-                <p>
-                    The basic structural and functional units
-                    of plant life.
-                </p>
-                <span class="topic-status">Coming soon</span>
-            </div>
-        </div>
-
-        <div class="topic">
-            <span class="topic-number">06</span>
-            <div class="topic-content">
-                <h3>Roots</h3>
-                <p>
-                    Root structure, functions and different
-                    types of root systems.
-                </p>
-                <span class="topic-status">Coming soon</span>
-            </div>
-        </div>
-
-        <div class="topic">
-            <span class="topic-number">07</span>
-            <div class="topic-content">
-                <h3>Stems</h3>
-                <p>
-                    The structure and functions of stems,
-                    including transport and support.
-                </p>
-                <span class="topic-status">Coming soon</span>
-            </div>
-        </div>
-
-        <div class="topic">
-            <span class="topic-number">08</span>
-            <div class="topic-content">
-                <h3>Leaves</h3>
-                <p>
-                    Leaf anatomy, structure and their role
-                    in photosynthesis.
-                </p>
-                <span class="topic-status">Coming soon</span>
-            </div>
-        </div>
-
-        <div class="topic">
-            <span class="topic-number">09</span>
-            <div class="topic-content">
-                <h3>Flowers</h3>
-                <p>
-                    Flower structures and their role
-                    in plant reproduction.
-                </p>
-                <span class="topic-status">Coming soon</span>
-            </div>
-        </div>
-
-        <div class="topic">
-            <span class="topic-number">10</span>
-            <div class="topic-content">
-                <h3>Fruits and Seeds</h3>
-                <p>
-                    How fruits and seeds develop
-                    and contribute to plant reproduction.
-                </p>
-                <span class="topic-status">Coming soon</span>
-            </div>
-        </div>
-
-    </div>
-
-    <!-- CHAPTER 03 -->
-
-    <div class="section-heading">
-        <span class="section-number">III.</span>
-        <h2>Plant Physiology</h2>
-    </div>
-
-    <div class="topic-list">
-
-        <div class="topic">
-            <span class="topic-number">11</span>
-            <div class="topic-content">
-                <h3>Photosynthesis</h3>
-                <p>
-                    How plants use light energy to produce
-                    organic substances.
-                </p>
-                <span class="topic-status">Coming soon</span>
-            </div>
-        </div>
-
-        <div class="topic">
-            <span class="topic-number">12</span>
-            <div class="topic-content">
-                <h3>Plant Respiration</h3>
-                <p>
-                    How plant cells release energy
-                    from organic molecules.
-                </p>
-                <span class="topic-status">Coming soon</span>
-            </div>
-        </div>
-
-        <div class="topic">
-            <span class="topic-number">13</span>
-            <div class="topic-content">
-                <h3>Water and Mineral Transport</h3>
-                <p>
-                    How water and minerals move
-                    throughout a plant.
-                </p>
-                <span class="topic-status">Coming soon</span>
-            </div>
-        </div>
-
-        <div class="topic">
-            <span class="topic-number">14</span>
-            <div class="topic-content">
-                <h3>Plant Growth and Development</h3>
-                <p>
-                    The processes that allow plants
-                    to grow and change throughout life.
-                </p>
-                <span class="topic-status">Coming soon</span>
-            </div>
-        </div>
-
-    </div>
-
-    <div class="upcoming">
-        More botanical chapters will be added as the encyclopaedia grows.
-    </div>
-
-</main>
-
-<footer>
-    <h3>The Apothecary Encyclopaedia</h3>
-    <p>VOLUME I · BOTANY</p>
-</footer>
-
-</div>
 </body>
+
 </html>
