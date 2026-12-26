@@ -2,594 +2,523 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
 
-    <title>Introduction to Botany | The Apothecary</title>
+<title>Introduction to Botany | The Apothecary</title>
 
-    <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;500;600;700&family=IM+Fell+English&family=Libre+Baskerville:wght@400;700&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;500;600;700&family=IM+Fell+English&family=Libre+Baskerville:wght@400;700&display=swap" rel="stylesheet">
 
-    <style>
-        :root {
-            --forest: #172a22;
-            --forest-light: #233b30;
-            --forest-dark: #101e18;
-            --gold: #c4a46a;
-            --gold-light: #dfc99d;
-            --paper: #eee5d2;
-            --paper-dark: #e2d6bd;
-            --ink: #292b23;
-            --muted: #777260;
-        }
+<style>
+:root {
+    --forest: #172a22;
+    --forest-dark: #101e18;
+    --forest-light: #294235;
+    --gold: #b99a60;
+    --gold-light: #d7c49b;
+    --paper: #eee5d2;
+    --ink: #302f26;
+    --muted: #817966;
+}
 
-        * {
-            margin: 0;
-            padding: 0;
-            box-sizing: border-box;
-        }
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
 
-        html {
-            scroll-behavior: smooth;
-        }
+html {
+    scroll-behavior: smooth;
+}
 
-        body {
-            background: var(--paper);
-            color: var(--ink);
-            font-family: 'Libre Baskerville', serif;
-            line-height: 2;
-        }
+body {
+    background: #d8cfbb;
+    color: var(--ink);
+    font-family: 'Libre Baskerville', serif;
+}
 
-        /* HEADER */
+/* NAVIGATION */
 
-        header {
-            background: var(--forest-dark);
-            padding: 22px 8%;
-            border-bottom: 2px solid var(--gold);
-        }
+header {
+    background: var(--forest-dark);
+    padding: 22px 8%;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    border-bottom: 1px solid var(--gold);
+}
 
-        .site-name {
-            font-family: 'IM Fell English', serif;
-            font-size: 27px;
-            color: var(--paper);
-        }
+.logo {
+    color: var(--paper);
+    font-family: 'IM Fell English', serif;
+    font-size: 27px;
+}
 
-        .site-subtitle {
-            color: var(--gold-light);
-            font-size: 10px;
-            letter-spacing: 3px;
-            text-transform: uppercase;
-        }
+.header-label {
+    color: var(--gold-light);
+    font-size: 9px;
+    letter-spacing: 3px;
+    text-transform: uppercase;
+}
 
-        /* NAVIGATION */
+nav {
+    background: var(--forest);
+    padding: 15px 8%;
+    display: flex;
+    gap: 27px;
+    flex-wrap: wrap;
+}
 
-        nav {
-            background: var(--forest);
-            padding: 13px 8%;
-            display: flex;
-            flex-wrap: wrap;
-            gap: 25px;
-        }
+nav a {
+    color: var(--paper);
+    text-decoration: none;
+    font-size: 10px;
+    letter-spacing: 1px;
+}
 
-        nav a {
-            color: var(--paper);
-            text-decoration: none;
-            font-size: 11px;
-        }
+nav a:hover {
+    color: var(--gold-light);
+}
 
-        nav a:hover {
-            color: var(--gold-light);
-        }
+/* PAPER PAGE */
 
-        /* ARTICLE TITLE */
+.page {
+    max-width: 1150px;
+    margin: 55px auto;
+    background: var(--paper);
+    padding: 85px 12%;
+    position: relative;
+    box-shadow: 0 12px 40px #00000018;
+    border: 1px solid #cbbd9e;
+}
 
-        .hero {
-            background: var(--forest-light);
-            color: var(--paper);
-            padding: 75px 10%;
-            border-bottom: 1px solid var(--gold);
-        }
+/* TITLE */
 
-        .volume {
-            color: var(--gold-light);
-            text-transform: uppercase;
-            letter-spacing: 3px;
-            font-size: 11px;
-        }
+.edition {
+    text-align: center;
+    color: var(--muted);
+    font-size: 10px;
+    letter-spacing: 4px;
+    text-transform: uppercase;
+}
 
-        .hero h1 {
-            font-family: 'IM Fell English', serif;
-            font-size: clamp(42px, 6vw, 65px);
-            font-weight: normal;
-            line-height: 1.2;
-            margin: 18px 0;
-        }
+.title {
+    text-align: center;
+    font-family: 'IM Fell English', serif;
+    font-weight: normal;
+    font-size: clamp(42px, 6vw, 66px);
+    color: var(--forest);
+    line-height: 1.15;
+    margin: 25px 0 18px;
+}
 
-        .hero-description {
-            max-width: 700px;
-            color: #d7d2c5;
-            font-size: 13px;
-            line-height: 2;
-        }
+.subtitle {
+    text-align: center;
+    color: var(--muted);
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 23px;
+    font-style: italic;
+}
 
-        .article-number {
-            margin-top: 30px;
-            color: var(--gold-light);
-            font-size: 10px;
-            letter-spacing: 2px;
-        }
+.ornament {
+    text-align: center;
+    color: var(--gold);
+    font-size: 25px;
+    margin: 35px 0;
+}
 
-        /* MAIN ARTICLE */
+.metadata {
+    text-align: center;
+    color: var(--muted);
+    font-size: 9px;
+    letter-spacing: 2px;
+    margin-bottom: 65px;
+}
 
-        .article-container {
-            max-width: 1000px;
-            margin: 65px auto;
-            padding: 0 35px;
-        }
+/* NOTES */
 
-        .article-intro {
-            font-family: 'Cormorant Garamond', serif;
-            font-size: 25px;
-            line-height: 1.8;
-            color: var(--forest-light);
-            border-left: 3px solid var(--gold);
-            padding-left: 28px;
-            margin-bottom: 65px;
-        }
+.manuscript {
+    max-width: 790px;
+    margin: auto;
+}
 
-        .article-section {
-            margin-bottom: 75px;
-        }
+.manuscript p {
+    font-size: 13px;
+    line-height: 2.35;
+    margin-bottom: 27px;
+    text-align: justify;
+}
 
-        .section-number {
-            color: var(--gold);
-            font-size: 11px;
-            letter-spacing: 3px;
-            text-transform: uppercase;
-        }
+.manuscript h2 {
+    font-family: 'IM Fell English', serif;
+    font-weight: normal;
+    color: var(--forest);
+    font-size: 34px;
+    margin: 55px 0 25px;
+    line-height: 1.3;
+}
 
-        h2 {
-            font-family: 'IM Fell English', serif;
-            font-weight: normal;
-            color: var(--forest);
-            font-size: 36px;
-            line-height: 1.3;
-            margin: 8px 0 28px;
-        }
+.manuscript h3 {
+    font-family: 'Cormorant Garamond', serif;
+    color: var(--forest-light);
+    font-size: 27px;
+    margin: 35px 0 15px;
+}
 
-        h3 {
-            font-family: 'Cormorant Garamond', serif;
-            font-size: 27px;
-            color: var(--forest-light);
-            margin: 35px 0 12px;
-        }
+/* DROP CAP */
 
-        .article-section p {
-            font-size: 13px;
-            line-height: 2.2;
-            margin-bottom: 22px;
-        }
+.first-paragraph::first-letter {
+    float: left;
+    font-family: 'IM Fell English', serif;
+    font-size: 65px;
+    line-height: 0.8;
+    padding: 8px 10px 0 0;
+    color: var(--forest);
+}
 
-        /* IMAGES */
+/* ILLUSTRATIONS */
 
-        figure {
-            margin: 40px 0;
-        }
+.illustration {
+    margin: 55px auto;
+    max-width: 700px;
+}
 
-        figure img {
-            display: block;
-            width: 100%;
-            max-height: 500px;
-            object-fit: cover;
-            border: 7px solid var(--paper-dark);
-            outline: 1px solid var(--gold);
-        }
+.illustration img {
+    width: 100%;
+    max-height: 520px;
+    object-fit: cover;
+    display: block;
+    border: 1px solid var(--gold);
+    padding: 7px;
+}
 
-        figcaption {
-            text-align: center;
-            color: var(--muted);
-            font-family: 'Cormorant Garamond', serif;
-            font-size: 17px;
-            font-style: italic;
-            margin-top: 12px;
-        }
+.illustration figcaption {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 17px;
+    color: var(--muted);
+    text-align: center;
+    font-style: italic;
+    margin-top: 14px;
+}
 
-        /* SPECIAL NOTES */
+/* QUOTATION */
 
-        .apothecary-note {
-            background: var(--paper-dark);
-            border-left: 4px solid var(--gold);
-            padding: 25px 30px;
-            margin: 35px 0;
-        }
+blockquote {
+    margin: 50px 20px;
+    padding: 20px 30px;
+    border-left: 2px solid var(--gold);
+    color: var(--forest-light);
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 25px;
+    line-height: 1.7;
+}
 
-        .apothecary-note h3 {
-            margin-top: 0;
-            font-size: 23px;
-        }
+/* IMPORTANT NOTE */
 
-        .apothecary-note p {
-            margin-bottom: 0;
-        }
+.note {
+    margin: 40px 0;
+    padding: 25px 30px;
+    background: #e4dac5;
+    border-top: 1px solid var(--gold);
+    border-bottom: 1px solid var(--gold);
+}
 
-        /* TERMINOLOGY */
+.note-title {
+    color: var(--forest);
+    font-family: 'IM Fell English', serif;
+    font-size: 22px;
+    margin-bottom: 10px;
+}
 
-        .terminology {
-            margin-top: 25px;
-        }
+.note p {
+    margin-bottom: 0;
+}
 
-        .term {
-            font-weight: bold;
-            color: var(--forest);
-        }
+/* END OF ARTICLE */
 
-        .term-entry {
-            padding: 13px 0;
-            border-bottom: 1px solid #d5c9b1;
-            font-size: 13px;
-        }
+.end-mark {
+    text-align: center;
+    color: var(--gold);
+    font-size: 27px;
+    margin: 65px 0 25px;
+}
 
-        /* SUMMARY */
+.references {
+    border-top: 1px solid #cbbd9e;
+    padding-top: 30px;
+    margin-top: 60px;
+}
 
-        .summary {
-            background: var(--forest);
-            color: var(--paper);
-            padding: 40px;
-            margin: 65px 0;
-        }
+.references h3 {
+    font-family: 'IM Fell English', serif;
+    font-size: 24px;
+    color: var(--forest);
+    margin-bottom: 20px;
+}
 
-        .summary h2 {
-            color: var(--gold-light);
-            margin-top: 0;
-        }
+.references p {
+    font-size: 11px;
+    line-height: 1.9;
+    margin-bottom: 10px;
+}
 
-        .summary p {
-            font-size: 13px;
-            line-height: 2;
-        }
+.references a {
+    color: var(--forest-light);
+}
 
-        /* SOURCES */
+.back {
+    display: block;
+    margin-top: 55px;
+    text-align: center;
+    text-decoration: none;
+    color: var(--forest);
+    font-size: 11px;
+    letter-spacing: 1px;
+}
 
-        .sources {
-            border-top: 1px solid var(--gold);
-            padding-top: 35px;
-            margin-top: 60px;
-        }
+footer {
+    background: var(--forest-dark);
+    text-align: center;
+    color: var(--gold-light);
+    padding: 30px;
+    font-size: 10px;
+    letter-spacing: 3px;
+}
 
-        .sources h2 {
-            font-size: 29px;
-        }
+/* MOBILE */
 
-        .sources li {
-            margin: 12px 0 12px 25px;
-            font-size: 12px;
-        }
+@media(max-width: 700px) {
+    .page {
+        margin: 15px;
+        padding: 55px 8%;
+    }
 
-        .sources a {
-            color: var(--forest-light);
-        }
+    header {
+        flex-direction: column;
+        gap: 8px;
+    }
 
-        /* FOOTER */
+    nav {
+        gap: 15px;
+    }
 
-        .back-link {
-            display: inline-block;
-            margin: 35px 0 0;
-            color: var(--forest);
-            text-decoration: none;
-            border-bottom: 1px solid var(--gold);
-            font-size: 12px;
-        }
+    .manuscript p {
+        text-align: left;
+    }
 
-        footer {
-            background: var(--forest-dark);
-            color: var(--gold-light);
-            text-align: center;
-            padding: 30px;
-            font-size: 10px;
-            letter-spacing: 2px;
-        }
-
-        /* MOBILE */
-
-        @media (max-width: 650px) {
-            .hero {
-                padding: 55px 8%;
-            }
-
-            .article-container {
-                padding: 0 22px;
-                margin: 40px auto;
-            }
-
-            h2 {
-                font-size: 30px;
-            }
-
-            .article-intro {
-                font-size: 21px;
-            }
-
-            nav {
-                gap: 14px;
-            }
-
-            .summary {
-                padding: 25px;
-            }
-        }
-    </style>
+    .manuscript h2 {
+        font-size: 29px;
+    }
+}
+</style>
 </head>
 
 <body>
 
-    <header>
-        <div class="site-subtitle">Scientific Encyclopedia</div>
-        <div class="site-name">The Apothecary</div>
-    </header>
+<header>
+    <div class="logo">The Apothecary</div>
+    <div class="header-label">A Scientific Encyclopedia</div>
+</header>
 
-    <nav>
-        <a href="../../index.html">Home</a>
-        <a href="../../categories/botany.html">Botany</a>
-        <a href="../../categories/pharmacology.html">Pharmacology</a>
-        <a href="../../categories/toxicology.html">Toxicology</a>
-        <a href="../../categories/history.html">History</a>
-        <a href="../../categories/preparations.html">Preparations</a>
-        <a href="../../categories/health.html">Health</a>
-    </nav>
+<nav>
+    <a href="../../index.html">HOME</a>
+    <a href="../../categories/botany.html">BOTANY</a>
+    <a href="../../categories/pharmacology.html">PHARMACOLOGY</a>
+    <a href="../../categories/toxicology.html">TOXICOLOGY</a>
+    <a href="../../categories/history.html">HISTORY</a>
+    <a href="../../categories/preparations.html">PREPARATIONS</a>
+    <a href="../../categories/health.html">HEALTH</a>
+</nav>
 
-    <div class="hero">
+<main class="page">
 
-        <div class="volume">Volume I · Botany · Chapter I</div>
+    <div class="edition">
+        Volume I · The Study of Plants
+    </div>
 
-        <h1>Introduction to Botany</h1>
+    <h1 class="title">Introduction to Botany</h1>
 
-        <p class="hero-description">
-            Discover the scientific study of plants, their history,
-            diversity, importance, and connection to medicine.
+    <p class="subtitle">
+        The science, history and importance of the plant kingdom
+    </p>
+
+    <div class="ornament">❧ ✦ ❧</div>
+
+    <div class="metadata">
+        CHAPTER I &nbsp; · &nbsp; BOTANY &nbsp; · &nbsp; ARTICLE 01
+    </div>
+
+    <div class="manuscript">
+
+        <!-- YOUR NOTES START HERE -->
+
+        <p class="first-paragraph">
+            Replace this paragraph with the beginning of your
+            presentation notes. You can write as much as you need.
+            There are no limits on the length of your text.
         </p>
 
-        <div class="article-number">
-            ARTICLE 01 &nbsp; | &nbsp; FOUNDATIONS OF BOTANY
+        <p>
+            Continue your notes here. You can create as many
+            paragraphs as you want. The design will automatically
+            keep the text organised and readable.
+        </p>
+
+        <!-- IMAGE PLACEHOLDER:
+             Put an illustration here when it helps explain the text.
+
+             Image folder: images/botany/
+             Example filename: botanical-illustration.jpg
+        -->
+
+        <!--
+        <figure class="illustration">
+            <img src="../../images/botany/botanical-illustration.jpg"
+                 alt="Botanical illustration">
+            <figcaption>
+                Description of the botanical illustration.
+            </figcaption>
+        </figure>
+        -->
+
+        <p>
+            Continue writing your notes here. You can add further
+            paragraphs without creating additional sections.
+        </p>
+
+        <p>
+            Add more information here, including definitions,
+            examples, historical details or scientific explanations.
+        </p>
+
+
+        <!-- OPTIONAL LARGE HEADING -->
+        <!-- Only use a heading when your notes genuinely change subject. -->
+
+        <h2>History of Botany</h2>
+
+        <!-- WRITE YOUR HISTORY NOTES HERE -->
+
+        <p>
+            Replace this text with your notes about the history
+            of botanical science.
+        </p>
+
+        <p>
+            Continue writing here for as long as your notes require.
+        </p>
+
+
+        <!-- IMAGE PLACEHOLDER:
+             Suggested image: an old botanical manuscript or herbarium.
+        -->
+
+        <!--
+        <figure class="illustration">
+            <img src="../../images/botany/botanical-history.jpg"
+                 alt="Historical botanical manuscript">
+            <figcaption>
+                An example of historical botanical illustration.
+            </figcaption>
+        </figure>
+        -->
+
+
+        <h2>Main Branches of Botany</h2>
+
+        <!-- WRITE YOUR NOTES HERE -->
+
+        <p>
+            Add your notes about the main branches of botany.
+            You can use several paragraphs and illustrations.
+        </p>
+
+        <p>
+            Continue your explanation here.
+        </p>
+
+
+        <h2>Importance of Botany</h2>
+
+        <!-- WRITE YOUR NOTES HERE -->
+
+        <p>
+            Write about the importance of botany and its
+            relationship with the natural world.
+        </p>
+
+        <p>
+            Continue your notes here.
+        </p>
+
+
+        <h2>Botany in Medicine and Pharmacy</h2>
+
+        <!-- WRITE YOUR NOTES HERE -->
+
+        <p>
+            Add your notes about medicinal plants and the
+            connection between botany and pharmaceutical science.
+        </p>
+
+        <div class="note">
+            <div class="note-title">From the Apothecary's Notebook</div>
+
+            <p>
+                Add an interesting fact, observation or additional
+                piece of information worth remembering.
+            </p>
+        </div>
+
+
+        <h2>Scientific Terminology</h2>
+
+        <!-- WRITE YOUR DEFINITIONS HERE -->
+
+        <p>
+            <strong>Botany:</strong> Add your definition here.
+        </p>
+
+        <p>
+            <strong>Botanist:</strong> Add your definition here.
+        </p>
+
+        <p>
+            <strong>Flora:</strong> Add your definition here.
+        </p>
+
+
+        <!-- END OF YOUR NOTES -->
+
+        <div class="end-mark">❧</div>
+
+        <div class="references">
+            <h3>References & Further Reading</h3>
+
+            <!-- ADD YOUR SOURCES HERE -->
+
+            <p>
+                1. <a href="#" target="_blank">
+                    Source title — Author or organisation
+                </a>
+            </p>
+
+            <p>
+                2. Add another source here.
+            </p>
         </div>
 
     </div>
 
-    <main class="article-container">
-
-        <!-- INTRODUCTION -->
-
-        <div class="article-intro">
-
-            <!-- WRITE YOUR INTRODUCTION HERE -->
-
-            Write a short introduction to the subject.
-            Explain what this article is about and why
-            botany is an important field of science.
-
-        </div>
-
-
-        <!-- PART 1 -->
-
-        <section class="article-section">
-
-            <div class="section-number">Part I</div>
-
-            <h2>What Is Botany?</h2>
-
-            <!-- WRITE YOUR NOTES ABOUT THE DEFINITION OF BOTANY HERE -->
-
-            <p>
-                Write your notes from the presentation here.
-                You can use as many paragraphs as you need.
-            </p>
-
-            <p>
-                Continue your explanation here. You do not need
-                to limit yourself to a fixed number of paragraphs.
-            </p>
-
-            <!-- IMAGE PLACEHOLDER:
-                 Suggested picture: botanical illustration of a plant -->
-
-            <!--
-            <figure>
-                <img src="../../images/botany/plant-species.jpg"
-                     alt="Botanical illustration of a plant">
-                <figcaption>Caption describing the illustration.</figcaption>
-            </figure>
-            -->
-
-            <h3>History of Botany</h3>
-
-            <!-- WRITE YOUR NOTES ABOUT THE HISTORY OF BOTANY HERE -->
-
-            <p>
-                Add your historical notes here.
-            </p>
-
-            <p>
-                Continue writing here.
-            </p>
-
-        </section>
-
-
-        <!-- PART 2 -->
-
-        <section class="article-section">
-
-            <div class="section-number">Part II</div>
-
-            <h2>Main Branches of Botany</h2>
-
-            <!-- WRITE YOUR NOTES ABOUT THE MAIN BRANCHES HERE -->
-
-            <p>
-                Introduce the different branches of botanical science
-                and explain what each one studies.
-            </p>
-
-            <p>
-                Add further information from your presentation here.
-            </p>
-
-            <!-- IMAGE PLACEHOLDER:
-                 Suggested picture: diagram showing botanical branches -->
-
-            <!--
-            <figure>
-                <img src="../../images/botany/botanical-branches.jpg"
-                     alt="Overview of botanical science">
-                <figcaption>The different fields of botanical science.</figcaption>
-            </figure>
-            -->
-
-        </section>
-
-
-        <!-- PART 3 -->
-
-        <section class="article-section">
-
-            <div class="section-number">Part III</div>
-
-            <h2>Importance of Botany</h2>
-
-            <!-- WRITE YOUR NOTES ABOUT THE IMPORTANCE OF BOTANY HERE -->
-
-            <p>
-                Explain the importance of plants in nature,
-                ecosystems, and human life.
-            </p>
-
-            <p>
-                Add the rest of your notes here.
-            </p>
-
-            <h3>Botany in Medicine and Pharmacy</h3>
-
-            <!-- WRITE YOUR NOTES ABOUT BOTANY AND MEDICINE HERE -->
-
-            <p>
-                Explain the relationship between botanical science,
-                medicinal plants, and the development of medicines.
-            </p>
-
-            <!-- IMAGE PLACEHOLDER:
-                 Suggested picture: historical medicinal plant illustration -->
-
-            <!--
-            <figure>
-                <img src="../../images/botany/medicinal-plants.jpg"
-                     alt="Historical illustration of medicinal plants">
-                <figcaption>Medicinal plants in historical botanical works.</figcaption>
-            </figure>
-            -->
-
-            <div class="apothecary-note">
-
-                <h3>Apothecary's Note</h3>
-
-                <!-- ADD AN INTERESTING FACT HERE -->
-
-                <p>
-                    Write an interesting fact, discovery,
-                    or additional observation here.
-                </p>
-
-            </div>
-
-        </section>
-
-
-        <!-- PART 4 -->
-
-        <section class="article-section">
-
-            <div class="section-number">Part IV</div>
-
-            <h2>Scientific Terminology</h2>
-
-            <!-- ADD THE IMPORTANT SCIENTIFIC TERMS FROM YOUR NOTES -->
-
-            <div class="terminology">
-
-                <div class="term-entry">
-                    <span class="term">Botany:</span>
-                    Write the definition here.
-                </div>
-
-                <div class="term-entry">
-                    <span class="term">Botanist:</span>
-                    Write the definition here.
-                </div>
-
-                <div class="term-entry">
-                    <span class="term">Flora:</span>
-                    Write the definition here.
-                </div>
-
-                <div class="term-entry">
-                    <span class="term">Species:</span>
-                    Write the definition here.
-                </div>
-
-                <div class="term-entry">
-                    <span class="term">Taxonomy:</span>
-                    Write the definition here.
-                </div>
-
-            </div>
-
-        </section>
-
-
-        <!-- SUMMARY -->
-
-        <section class="summary">
-
-            <h2>What Have We Learned?</h2>
-
-            <!-- WRITE A SHORT SUMMARY OF YOUR NOTES HERE -->
-
-            <p>
-                Write the most important information from this article.
-                This should help you revise the topic later.
-            </p>
-
-        </section>
-
-
-        <!-- SOURCES -->
-
-        <section class="sources">
-
-            <h2>References and Further Reading</h2>
-
-            <!-- ADD YOUR SOURCES HERE -->
-
-            <ul>
-                <li>
-                    <a href="#" target="_blank">
-                        Source title — Author or organisation
-                    </a>
-                </li>
-            </ul>
-
-        </section>
-
-
-        <a class="back-link" href="../../categories/botany.html">
-            ← Return to Volume I: Botany
-        </a>
-
-    </main>
-
-
-    <footer>
-        THE APOTHECARY · KNOWLEDGE THROUGH OBSERVATION
-    </footer>
+    <a class="back" href="../../categories/botany.html">
+        ← RETURN TO BOTANY
+    </a>
+
+</main>
+
+<footer>
+    THE APOTHECARY · KNOWLEDGE THROUGH OBSERVATION
+</footer>
 
 </body>
 </html>
-
