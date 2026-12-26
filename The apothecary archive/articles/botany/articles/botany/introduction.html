@@ -37,7 +37,7 @@ body {
     font-family: 'Libre Baskerville', serif;
 }
 
-/* NAVIGATION */
+/* HEADER */
 
 header {
     background: var(--forest-dark);
@@ -60,6 +60,8 @@ header {
     letter-spacing: 3px;
     text-transform: uppercase;
 }
+
+/* NAVIGATION */
 
 nav {
     background: var(--forest);
@@ -276,6 +278,12 @@ blockquote {
     letter-spacing: 1px;
 }
 
+.back:hover {
+    color: var(--gold);
+}
+
+/* FOOTER */
+
 footer {
     background: var(--forest-dark);
     text-align: center;
@@ -320,14 +328,22 @@ footer {
     <div class="header-label">A Scientific Encyclopedia</div>
 </header>
 
+<!-- NAVIGATION: DIRECT LINKS TO THE PROJECT FOLDER -->
+
 <nav>
-    <a href="../../index.html">HOME</a>
-    <a href="../../categories/botany.html">BOTANY</a>
-    <a href="../../categories/pharmacology.html">PHARMACOLOGY</a>
-    <a href="../../categories/toxicology.html">TOXICOLOGY</a>
-    <a href="../../categories/history.html">HISTORY</a>
-    <a href="../../categories/preparations.html">PREPARATIONS</a>
-    <a href="../../categories/health.html">HEALTH</a>
+    <a href="/The%20apothecary%20archive/index.html">HOME</a>
+
+    <a href="/The%20apothecary%20archive/categories/botany.html">BOTANY</a>
+
+    <a href="/The%20apothecary%20archive/categories/pharmacology.html">PHARMACOLOGY</a>
+
+    <a href="/The%20apothecary%20archive/categories/toxicology.html">TOXICOLOGY</a>
+
+    <a href="/The%20apothecary%20archive/categories/history.html">HISTORY</a>
+
+    <a href="/The%20apothecary%20archive/categories/preparations.html">PREPARATIONS</a>
+
+    <a href="/The%20apothecary%20archive/categories/health.html">HEALTH</a>
 </nav>
 
 <main class="page">
@@ -373,8 +389,9 @@ footer {
 
         <!--
         <figure class="illustration">
-            <img src="../../images/botany/botanical-illustration.jpg"
+            <img src="/The%20apothecary%20archive/images/botany/botanical-illustration.jpg"
                  alt="Botanical illustration">
+
             <figcaption>
                 Description of the botanical illustration.
             </figcaption>
@@ -392,9 +409,6 @@ footer {
         </p>
 
 
-        <!-- OPTIONAL LARGE HEADING -->
-        <!-- Only use a heading when your notes genuinely change subject. -->
-
         <h2>History of Botany</h2>
 
         <!-- WRITE YOUR HISTORY NOTES HERE -->
@@ -408,15 +422,15 @@ footer {
             Continue writing here for as long as your notes require.
         </p>
 
-
         <!-- IMAGE PLACEHOLDER:
              Suggested image: an old botanical manuscript or herbarium.
         -->
 
         <!--
         <figure class="illustration">
-            <img src="../../images/botany/botanical-history.jpg"
+            <img src="/The%20apothecary%20archive/images/botany/botanical-history.jpg"
                  alt="Historical botanical manuscript">
+
             <figcaption>
                 An example of historical botanical illustration.
             </figcaption>
@@ -461,13 +475,32 @@ footer {
             connection between botany and pharmaceutical science.
         </p>
 
+        <!-- IMAGE PLACEHOLDER:
+             Suggested image: historical medicinal plant illustration.
+        -->
+
+        <!--
+        <figure class="illustration">
+            <img src="/The%20apothecary%20archive/images/botany/medicinal-plants.jpg"
+                 alt="Historical illustration of medicinal plants">
+
+            <figcaption>
+                Medicinal plants in historical botanical works.
+            </figcaption>
+        </figure>
+        -->
+
         <div class="note">
-            <div class="note-title">From the Apothecary's Notebook</div>
+
+            <div class="note-title">
+                From the Apothecary's Notebook
+            </div>
 
             <p>
                 Add an interesting fact, observation or additional
                 piece of information worth remembering.
             </p>
+
         </div>
 
 
@@ -493,12 +526,14 @@ footer {
         <div class="end-mark">❧</div>
 
         <div class="references">
+
             <h3>References & Further Reading</h3>
 
             <!-- ADD YOUR SOURCES HERE -->
 
             <p>
-                1. <a href="#" target="_blank">
+                1.
+                <a href="#" target="_blank">
                     Source title — Author or organisation
                 </a>
             </p>
@@ -506,13 +541,17 @@ footer {
             <p>
                 2. Add another source here.
             </p>
+
         </div>
 
     </div>
 
-    <a class="back" href="../../categories/botany.html">
-    ← RETURN TO BOTANY
-</a>
+    <a class="back"
+       href="/The%20apothecary%20archive/categories/botany.html">
+
+        ← RETURN TO BOTANY
+
+    </a>
 
 </main>
 
